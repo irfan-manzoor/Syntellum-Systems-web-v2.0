@@ -8,12 +8,12 @@ export function IndustriesShowcase() {
   const current = INDUSTRY_DOMAINS.find((d) => d.id === activeId) || INDUSTRY_DOMAINS[0];
 
   return (
-    <div className="space-y-8">
-      {/* Horizontal Architectural Selector */}
+    <div className="space-y-10">
+      {/* Illuminated Architectural Tab Rail */}
       <div
         role="tablist"
         aria-label="Target industry domains"
-        className="flex flex-wrap gap-x-2 gap-y-2 border-b border-[#9BAEC1]/15 pb-3"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-3"
       >
         {INDUSTRY_DOMAINS.map((ind) => {
           const isSelected = ind.id === activeId;
@@ -26,71 +26,116 @@ export function IndustriesShowcase() {
               aria-selected={isSelected}
               aria-controls={`ind-panel-${ind.id}`}
               onClick={() => setActiveId(ind.id)}
-              className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-sm transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+              className={`group relative text-left px-5 py-4 rounded-md border transition-all duration-200 cursor-pointer overflow-hidden ${
                 isSelected
-                  ? 'bg-[#142235] text-[#F1F4F7] border border-[#4DD5E5]/45'
-                  : 'text-[#9BAEC1] hover:text-[#F1F4F7] border border-transparent'
+                  ? 'bg-[#102138] border-[#4DD5E5]/65 text-[#F1F4F7] shadow-[0_0_28px_-12px_rgba(77,213,229,0.55)]'
+                  : 'bg-[#091220]/70 border-[#9BAEC1]/15 text-[#9BAEC1] hover:border-[#9BAEC1]/35 hover:text-[#F1F4F7]'
               }`}
             >
-              <span className="font-mono text-[11px] text-[#7C92A8] mr-2 tabular-nums">
+              {isSelected && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#4DD5E5] to-transparent"
+                />
+              )}
+              <span
+                className={`block text-[11px] font-mono tabular-nums mb-1 ${
+                  isSelected ? 'text-[#4DD5E5]' : 'text-[#7C92A8]'
+                }`}
+              >
                 {ind.number}
               </span>
-              {ind.shortName}
+              <span className="block text-sm sm:text-base font-semibold tracking-tight">
+                {ind.shortName}
+              </span>
             </button>
           );
         })}
       </div>
 
-      {/* Selected Industry Dossier */}
+      {/* Elevated Dossier Stage with Oversized Faint Background Index */}
       <div
         role="tabpanel"
         id={`ind-panel-${current.id}`}
         aria-labelledby={`ind-tab-${current.id}`}
         key={current.id}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start panel-reveal"
+        className="relative arch-frame rounded-lg p-7 sm:p-10 lg:p-12 overflow-hidden panel-reveal"
       >
-        <div className="lg:col-span-5 space-y-4">
-          <p className="text-xs font-mono text-[#4DD5E5]">
-            Target Application Domain · {current.number}
-          </p>
-          <h3 className="text-2xl sm:text-3xl font-semibold text-[#F1F4F7] tracking-tight">
-            {current.name}
-          </h3>
-          <p className="text-sm sm:text-base text-[#9BAEC1] leading-relaxed">
-            {current.headline}
-          </p>
-          <div className="pt-2">
-            <Link
-              href={`/industries#${current.id}`}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4DD5E5] hover:text-[#7DE2EE] transition-colors"
-            >
-              <span>View domain patterns</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
+        {/* Oversized Typographic Backdrop Index */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -top-6 right-6 text-[130px] sm:text-[180px] font-display font-bold leading-none text-[#4DD5E5]/[0.045] tracking-tighter"
+        >
+          {current.number}
+        </span>
 
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono text-[#7C92A8]">Common challenges</h4>
-            <ul className="space-y-2.5 text-sm text-[#9BAEC1]">
-              {current.challenges.map((ch) => (
-                <li key={ch} className="pt-2.5 border-t border-[#9BAEC1]/14 leading-relaxed">
-                  {ch}
-                </li>
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5 space-y-5">
+            <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">
+              Target Application Domain · {current.number}
+            </p>
+            <h3 className="text-2xl sm:text-4xl font-semibold text-[#F1F4F7] tracking-tight leading-[1.12]">
+              {current.name}
+            </h3>
+            <p className="text-sm sm:text-base text-[#CBD7E3]/90 leading-relaxed">
+              {current.headline}
+            </p>
+
+            {/* Typical architectural focus chips */}
+            <div className="pt-2 flex flex-wrap gap-2">
+              {current.architectureNotes.map((note) => (
+                <span
+                  key={note}
+                  className="px-2.5 py-1 text-[11px] font-mono text-[#B8D0E4] bg-[#081220]/90 border border-[#9BAEC1]/20 rounded-sm"
+                >
+                  {note}
+                </span>
               ))}
-            </ul>
+            </div>
+
+            <div className="pt-3">
+              <Link
+                href={`/industries#${current.id}`}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4DD5E5] hover:text-[#7DE2EE] transition-colors"
+              >
+                <span>View domain patterns</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
-          <div className="space-y-3">
-            <h4 className="text-xs font-mono text-[#7C92A8]">Illustrative AI applications</h4>
-            <ul className="space-y-2.5 text-sm text-[#F1F4F7]/90">
-              {current.opportunities.map((op) => (
-                <li key={op} className="pt-2.5 border-t border-[#9BAEC1]/14 leading-relaxed">
-                  {op}
-                </li>
-              ))}
-            </ul>
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div className="space-y-4">
+              <h4 className="text-xs font-mono text-[#7C92A8] tracking-wider uppercase">
+                Common challenges
+              </h4>
+              <ul className="space-y-3 text-sm text-[#9BAEC1]">
+                {current.challenges.map((ch) => (
+                  <li
+                    key={ch}
+                    className="pt-3 border-t border-[#9BAEC1]/16 leading-relaxed"
+                  >
+                    {ch}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-4">
+              <h4 className="text-xs font-mono text-[#4DD5E5] tracking-wider uppercase">
+                Illustrative AI applications
+              </h4>
+              <ul className="space-y-3 text-sm text-[#F1F4F7]/92">
+                {current.opportunities.map((op) => (
+                  <li
+                    key={op}
+                    className="pt-3 border-t border-[#4DD5E5]/24 leading-relaxed"
+                  >
+                    {op}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

@@ -2,9 +2,16 @@ import React from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from '../router.tsx';
 import { HeroIntelligenceVisual } from '../components/home/HeroIntelligenceVisual.tsx';
+import { HeroSpatialCanvas } from '../components/home/HeroSpatialCanvas.tsx';
 import { CapabilityArchitectureMap } from '../components/home/CapabilityArchitectureMap.tsx';
 import { IndustriesShowcase } from '../components/home/IndustriesShowcase.tsx';
 import { InteractiveLifecycleDiagram } from '../components/home/InteractiveLifecycleDiagram.tsx';
+import {
+  PocToProductionVisual,
+  ConsultancyFrameworkPreview,
+  EngineeringPipelinePreview,
+} from '../components/home/PracticeMiniVisuals.tsx';
+import { RevealOnScroll } from '../components/home/RevealOnScroll.tsx';
 
 const BUSINESS_CHALLENGES = [
   {
@@ -54,46 +61,27 @@ const ENGINEERING_CAPABILITIES = [
   'AI Evaluation, Deployment and Operations',
 ];
 
-const FEATURED_APPLICATIONS = [
-  {
-    category: 'Knowledge Systems',
-    title: 'Enterprise knowledge discovery',
-    description:
-      'Permission-aware retrieval across policies, technical manuals, contracts, and internal documentation—returning verifiable answers linked directly to approved source passages.',
-    pattern: 'Hybrid RAG · Document ACL · Source citations',
-    image: '/assets/aistudio/7_d07109a8.jpg',
-    imageAlt: 'Scattered data points converging into structured blue retrieval pathways',
-    imageClassName: 'object-cover object-center opacity-80',
-  },
-  {
-    category: 'Document Intelligence',
-    title: 'Intelligent document processing',
-    description:
-      'Structured extraction and cross-checking of complex RFQs, commercial invoices, shipping manifests, and disclosures, routing uncertain items directly to human review.',
-    pattern: 'Layout parsing · Schema checks · Exception queue',
-    image: '/assets/aistudio/9_73e26399.jpg',
-    imageAlt: 'Documents, folders, and structured schemas flowing into a connected knowledge graph',
-    imageClassName: 'object-cover object-center opacity-75 saturate-[0.68]',
-  },
-];
-
 const SECONDARY_APPLICATIONS = [
   {
+    index: '03',
     title: 'AI-assisted decision support',
     description:
       'Synthesising structured metrics and qualitative context so analysts, estimators, and managers evaluate options faster while retaining accountable judgement.',
   },
   {
+    index: '04',
     title: 'Workflow orchestration',
     description:
       'Coordinating multi-step operational tasks across email, portals, and enterprise APIs inside explicit state rules, audit logs, and approval checkpoints.',
   },
   {
+    index: '05',
     title: 'Predictive analytics',
     description:
       'Applying fit-for-purpose statistical and machine learning models to structured operational data for forecasting, anomaly detection, and prioritisation.',
   },
   {
+    index: '06',
     title: 'Intelligent customer and operational processes',
     description:
       'Streamlining repetitive triage, case preparation, classification, and internal coordination while preserving clear escalation paths to specialist teams.',
@@ -135,9 +123,10 @@ const WORKING_PRINCIPLES = [
 
 export function HomePage() {
   return (
-    <div className="bg-[#080E18] text-[#F1F4F7]">
-      {/* Section 1 — Hero: Intelligence in Motion */}
-      <section className="relative pt-24 pb-20 lg:pt-32 lg:pb-28 border-b border-[#9BAEC1]/12 hero-arch-backdrop overflow-hidden">
+    <div className="bg-[#060B14] text-[#F1F4F7]">
+      {/* Section 1 — Cinematic 3D Hero Environment */}
+      <section className="relative min-h-[88svh] flex items-center pt-28 pb-20 lg:pt-32 lg:pb-24 border-b border-[#9BAEC1]/15 hero-arch-backdrop overflow-hidden">
+        {/* Atmospheric Glass Data Hall Backdrop (preserved depth & clarity on right) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/3_0c81c193.jpg"
@@ -145,57 +134,71 @@ export function HomePage() {
             referrerPolicy="no-referrer"
             fetchPriority="high"
             decoding="async"
-            className="w-full h-full object-cover object-right opacity-45"
+            className="w-full h-full object-cover object-right opacity-70 scale-[1.01]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080E18] via-[#080E18]/86 to-[#080E18]/50" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080E18] via-transparent to-[#080E18]/60" />
+          {/* Controlled asymmetric scrim: razor-sharp legibility on left, open cinematic depth on right */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#060B14] via-[#060B14]/78 to-[#060B14]/28" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#060B14] via-transparent to-[#060B14]/52" />
+          {/* Subtle volumetric blue-cyan light shaft behind 3D architecture */}
+          <div className="absolute right-[8%] top-[10%] w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(77,213,229,0.16),rgba(86,141,255,0.08)_45%,transparent_72%)] blur-3xl volumetric-beam" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">
-                Specialised AI Consultancy &amp; Engineering
-              </p>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.03em] leading-[1.05] text-[#F1F4F7]">
+        {/* Precision Architectural Canvas Light Rails */}
+        <HeroSpatialCanvas />
+
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            <div className="lg:col-span-5 space-y-6">
+              <div className="inline-flex items-center gap-2.5 text-xs font-mono text-[#4DD5E5] tracking-wider">
+                <span className="w-6 h-px bg-[#4DD5E5]" />
+                <span>Specialised AI Consultancy &amp; Engineering</span>
+              </div>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.032em] leading-[1.04] text-[#F1F4F7]">
                 Turn AI ambition into systems that work.
               </h1>
 
-              <p className="text-base sm:text-lg text-[#9BAEC1] leading-relaxed max-w-xl">
+              <p className="text-base sm:text-lg text-[#C0CFDE] leading-relaxed max-w-xl">
                 Syntellum Systems helps organisations identify high-value AI opportunities, architect the right solutions and engineer intelligent systems that deliver practical business value.
               </p>
 
               <div className="pt-3 flex flex-wrap items-center gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#080E18] bg-[#4DD5E5] rounded-sm hover:bg-[#7DE2EE] transition-colors duration-150 whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#060B14] bg-[#4DD5E5] rounded-sm hover:bg-[#7DE2EE] cta-luminous whitespace-nowrap"
                 >
                   <span>Discuss an AI Challenge</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="#two-practices"
-                  className="inline-flex items-center gap-1.5 px-5 py-3.5 text-sm font-medium text-[#F1F4F7] border border-[#9BAEC1]/24 rounded-sm hover:border-[#4DD5E5]/55 hover:text-[#4DD5E5] transition-colors duration-150 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-5 py-3.5 text-sm font-medium text-[#F1F4F7] bg-[#0B1525]/65 backdrop-blur-sm border border-[#9BAEC1]/30 rounded-sm hover:border-[#4DD5E5]/65 hover:text-[#4DD5E5] transition-colors duration-150 whitespace-nowrap"
                 >
                   <span>Explore Our Capabilities</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
 
-              <p className="pt-2 text-xs text-[#7C92A8]">
-                Serving enterprise organisations and mid-market businesses · United States &amp; Europe
+              <p className="pt-3 text-xs font-mono text-[#8AA0B8]">
+                Enterprise &amp; mid-market · United States &amp; Europe
               </p>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-7">
               <HeroIntelligenceVisual />
             </div>
           </div>
         </div>
+
+        {/* Bottom luminous horizon edge transitioning into Section 2 */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#4DD5E5]/55 to-transparent"
+        />
       </section>
 
-      {/* Section 2 — The Business Challenge (Asymmetric Editorial Narrative) */}
-      <section className="relative overflow-hidden py-20 lg:py-28 border-b border-[#9BAEC1]/12 bg-[#0B1422]">
+      {/* Section 2 — The Business Challenge (Atmospheric Split Contrast Stage) */}
+      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322] section-horizon-divider">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/5_f4140c3b.jpg"
@@ -203,345 +206,369 @@ export function HomePage() {
             referrerPolicy="no-referrer"
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover object-bottom opacity-22"
+            className="w-full h-full object-cover object-bottom opacity-42"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1422] via-[#0B1422]/82 to-[#0B1422]/68" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1322] via-[#0A1322]/78 to-[#0A1322]/55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1322]/90 via-[#0A1322]/65 to-[#0A1322]/85" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-6">
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-              <p className="text-xs font-mono text-[#4DD5E5]">The business challenge</p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.12] text-[#F1F4F7]">
+            <RevealOnScroll className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+              <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">The business challenge</p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.09] text-[#F1F4F7]">
                 Experimentation is easy. Production reliability is the hard part.
               </h2>
-              <p className="text-base text-[#9BAEC1] leading-relaxed">
+              <p className="text-base text-[#B6C7D8] leading-relaxed">
                 Most organisations do not struggle to access AI models. They struggle to bridge the gap between compelling prototypes and dependable systems that integrate cleanly, stay secure, and earn trust in daily operations.
               </p>
 
-              {/* Restrained Contrast Bar */}
-              <div className="pt-4 grid grid-cols-2 gap-4">
-                <div className="bg-[#080E18] border border-[#9BAEC1]/15 rounded-sm p-4 space-y-1.5">
-                  <p className="text-[11px] font-mono text-[#7C92A8]">Common stall point</p>
-                  <p className="text-sm font-medium text-[#CBD7E3]">Isolated PoCs</p>
-                  <p className="text-xs text-[#7C92A8] leading-snug">
-                    Disconnected demos without evaluation, security, or ownership.
-                  </p>
-                </div>
-                <div className="bg-[#101B2A] border border-[#4DD5E5]/32 rounded-sm p-4 space-y-1.5">
-                  <p className="text-[11px] font-mono text-[#4DD5E5]">Target state</p>
-                  <p className="text-sm font-medium text-[#F1F4F7]">Production Systems</p>
-                  <p className="text-xs text-[#9BAEC1] leading-snug">
-                    Integrated, evaluated, governed, and built for real work.
-                  </p>
-                </div>
+              <div className="pt-2">
+                <PocToProductionVisual />
               </div>
-            </div>
+            </RevealOnScroll>
 
-            <div className="lg:col-span-7 divide-y divide-[#9BAEC1]/14 border-y border-[#9BAEC1]/14">
-              {BUSINESS_CHALLENGES.map((item) => (
-                <div
-                  key={item.number}
-                  className="py-7 grid grid-cols-12 gap-4 items-baseline group"
-                >
-                  <span className="col-span-2 sm:col-span-1 text-xs font-mono text-[#4DD5E5] tabular-nums">
-                    {item.number}
-                  </span>
-                  <div className="col-span-10 sm:col-span-11 space-y-2">
-                    <h3 className="text-lg sm:text-xl font-semibold text-[#F1F4F7] tracking-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm sm:text-[15px] text-[#9BAEC1] leading-relaxed">
-                      {item.body}
-                    </p>
+            <div className="lg:col-span-7 divide-y divide-[#9BAEC1]/16 border-y border-[#9BAEC1]/16 bg-[#070E1A]/45 backdrop-blur-sm rounded-md px-5 sm:px-8">
+              {BUSINESS_CHALLENGES.map((item, idx) => (
+                <RevealOnScroll key={item.number} delayMs={idx * 65}>
+                  <div className="py-7 grid grid-cols-12 gap-4 items-baseline group transition-colors hover:bg-[#102036]/35 -mx-5 sm:-mx-8 px-5 sm:px-8">
+                    <span className="col-span-2 sm:col-span-1 text-xs font-mono text-[#4DD5E5] tabular-nums">
+                      {item.number}
+                    </span>
+                    <div className="col-span-10 sm:col-span-11 space-y-2">
+                      <h3 className="text-lg sm:text-xl font-semibold text-[#F1F4F7] tracking-tight group-hover:text-[#7DE2EE] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm sm:text-[15px] text-[#A9BCCD] leading-relaxed">
+                        {item.body}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </RevealOnScroll>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 3 — Two Integrated Practices */}
+      {/* Section 3 — Two Integrated Practices (Full-Width Architectural Dual Monoliths) */}
       <section
         id="two-practices"
-        className="py-20 lg:py-28 border-b border-[#9BAEC1]/12 bg-[#080E18] scroll-mt-16"
+        className="relative py-24 lg:py-32 bg-[#060B14] scroll-mt-16 section-horizon-divider overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 space-y-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <RevealOnScroll className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-7 space-y-3">
-              <p className="text-xs font-mono text-[#4DD5E5]">Two integrated practices</p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F1F4F7]">
+              <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Two integrated practices</p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight leading-[1.08] text-[#F1F4F7]">
                 Consultancy decides what to build. Engineering makes it work.
               </h2>
             </div>
-            <p className="lg:col-span-5 text-sm sm:text-base text-[#9BAEC1] leading-relaxed">
+            <p className="lg:col-span-5 text-sm sm:text-base text-[#A9BCCD] leading-relaxed">
               Engage AI Consultancy and AI Engineering independently or as one connected path—keeping strategic decisions grounded in real architecture and operational feasibility.
             </p>
-          </div>
+          </RevealOnScroll>
 
-          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Practice 01 — AI Consultancy */}
-            <div className="lg:col-span-6 bg-[#101B2A] border border-[#568DFF]/30 rounded-lg overflow-hidden flex flex-col justify-between">
-              <div>
-                <div className="relative aspect-[16/6] w-full overflow-hidden bg-[#0B1422]">
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            {/* Practice 01 — AI Consultancy Monolith */}
+            <RevealOnScroll className="lg:col-span-6">
+              <div className="group relative h-full rounded-xl overflow-hidden border border-[#568DFF]/38 bg-[#0C1628] flex flex-col justify-between shadow-[0_30px_80px_-28px_rgba(0,0,0,0.85)]">
+                {/* Full-height subtle background architecture */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
                   <img
                     src="/assets/aistudio/10_dab313ab.jpg"
-                    alt="Faceted glass architectural structure viewed from below against a dark sky"
+                    alt=""
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-center opacity-75"
+                    className="w-full h-full object-cover object-top opacity-48 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101B2A] via-[#101B2A]/45 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#0C1628]/42 via-[#0C1628]/86 to-[#091222]" />
                 </div>
 
-                <div className="p-8 sm:p-10 pb-0 space-y-6">
-                  <div className="space-y-2.5">
-                    <p className="text-xs font-mono text-[#568DFF]">Practice 01</p>
-                    <h3 className="text-2xl sm:text-3xl font-semibold text-[#F1F4F7] tracking-tight">
-                      AI Consultancy
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#9BAEC1] leading-relaxed">
-                      Helping organisations make informed AI decisions, identify opportunities and establish the architecture and direction required to deliver them.
-                    </p>
+                {/* Top glowing accent rim */}
+                <div
+                  aria-hidden="true"
+                  className="relative z-10 h-[2px] w-full bg-gradient-to-r from-transparent via-[#568DFF] to-transparent"
+                />
+
+                <div className="relative z-10 p-8 sm:p-10 space-y-6 flex-1">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-2">
+                      <p className="text-xs font-mono text-[#568DFF] tracking-wider">Practice 01</p>
+                      <h3 className="text-3xl sm:text-4xl font-semibold text-[#F1F4F7] tracking-tight">
+                        AI Consultancy
+                      </h3>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="text-5xl sm:text-6xl font-display font-bold leading-none text-[#568DFF]/20 select-none"
+                    >
+                      01
+                    </span>
                   </div>
 
-                  <ul className="divide-y divide-[#9BAEC1]/12 border-t border-[#9BAEC1]/12">
+                  <p className="text-sm sm:text-base text-[#C4D3E2] leading-relaxed">
+                    Helping organisations make informed AI decisions, identify opportunities and establish the architecture and direction required to deliver them.
+                  </p>
+
+                  <ConsultancyFrameworkPreview />
+
+                  <ul className="divide-y divide-[#9BAEC1]/14 border-t border-[#9BAEC1]/14 pt-1">
                     {CONSULTANCY_CAPABILITIES.map((cap) => (
                       <li
                         key={cap}
-                        className="py-2.5 text-sm text-[#CBD7E3] flex items-center justify-between gap-3"
+                        className="py-2.5 text-sm text-[#D6E1EC] flex items-center justify-between gap-3"
                       >
                         <span>{cap}</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#568DFF]/65 shrink-0" />
                       </li>
                     ))}
                   </ul>
                 </div>
-              </div>
 
-              <div className="p-8 sm:p-10 pt-8">
-                <Link
-                  href="/ai-consultancy"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#568DFF] hover:text-[#7DA8FF] transition-colors"
-                >
-                  <span>Explore AI Consultancy</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <div className="relative z-10 px-8 sm:px-10 py-6 border-t border-[#568DFF]/20 bg-[#08101E]/75 backdrop-blur-sm">
+                  <Link
+                    href="/ai-consultancy"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#7DA8FF] hover:text-[#F1F4F7] transition-colors"
+                  >
+                    <span>Explore AI Consultancy</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
-            </div>
+            </RevealOnScroll>
 
-            {/* Subtle Desktop Center Connector Badge */}
+            {/* Center Luminous Bridge Core connecting Practice 01 → Practice 02 */}
             <div
               aria-hidden="true"
-              className="hidden lg:flex items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-[#080E18] border border-[#4DD5E5]/55 text-[#4DD5E5] shadow-lg shadow-black/60"
+              className="hidden lg:flex items-center justify-center absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-[#060B14] border border-[#4DD5E5]/75 text-[#4DD5E5] shadow-[0_0_32px_rgba(77,213,229,0.5)]"
             >
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-5 h-5" />
             </div>
 
-            {/* Practice 02 — AI Engineering */}
-            <div className="lg:col-span-6 bg-[#101B2A] border border-[#4DD5E5]/32 rounded-lg overflow-hidden flex flex-col justify-between">
-              <div>
-                <div className="relative aspect-[16/6] w-full overflow-hidden bg-[#0B1422]">
+            {/* Practice 02 — AI Engineering Monolith */}
+            <RevealOnScroll className="lg:col-span-6" delayMs={110}>
+              <div className="group relative h-full rounded-xl overflow-hidden border border-[#4DD5E5]/38 bg-[#0A1826] flex flex-col justify-between shadow-[0_30px_80px_-28px_rgba(0,0,0,0.85)]">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
                   <img
                     src="/assets/aistudio/12_e9965be2.jpg"
-                    alt="Modular stacked glass and steel architectural blocks reflected on a dark horizon plane"
+                    alt=""
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-center opacity-75"
+                    className="w-full h-full object-cover object-center opacity-50 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101B2A] via-[#101B2A]/45 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#0A1826]/38 via-[#0A1826]/86 to-[#07121E]" />
                 </div>
 
-                <div className="p-8 sm:p-10 pb-0 space-y-6">
-                  <div className="space-y-2.5">
-                    <p className="text-xs font-mono text-[#4DD5E5]">Practice 02</p>
-                    <h3 className="text-2xl sm:text-3xl font-semibold text-[#F1F4F7] tracking-tight">
-                      AI Engineering
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#9BAEC1] leading-relaxed">
-                      Designing, developing, integrating and operationalising intelligent systems built for real workflows, security boundaries, and long-term maintenance.
-                    </p>
+                <div
+                  aria-hidden="true"
+                  className="relative z-10 h-[2px] w-full bg-gradient-to-r from-transparent via-[#4DD5E5] to-transparent"
+                />
+
+                <div className="relative z-10 p-8 sm:p-10 space-y-6 flex-1">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-2">
+                      <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Practice 02</p>
+                      <h3 className="text-3xl sm:text-4xl font-semibold text-[#F1F4F7] tracking-tight">
+                        AI Engineering
+                      </h3>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="text-5xl sm:text-6xl font-display font-bold leading-none text-[#4DD5E5]/20 select-none"
+                    >
+                      02
+                    </span>
                   </div>
 
-                  <ul className="divide-y divide-[#9BAEC1]/12 border-t border-[#9BAEC1]/12">
+                  <p className="text-sm sm:text-base text-[#C4D3E2] leading-relaxed">
+                    Designing, developing, integrating and operationalising intelligent systems built for real workflows, security boundaries, and long-term maintenance.
+                  </p>
+
+                  <EngineeringPipelinePreview />
+
+                  <ul className="divide-y divide-[#9BAEC1]/14 border-t border-[#9BAEC1]/14 pt-1">
                     {ENGINEERING_CAPABILITIES.map((cap) => (
                       <li
                         key={cap}
-                        className="py-2.5 text-sm text-[#CBD7E3] flex items-center justify-between gap-3"
+                        className="py-2.5 text-sm text-[#D6E1EC] flex items-center justify-between gap-3"
                       >
                         <span>{cap}</span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#4DD5E5]/70 shrink-0" />
                       </li>
                     ))}
                   </ul>
                 </div>
-              </div>
 
-              <div className="p-8 sm:p-10 pt-8">
-                <Link
-                  href="/ai-engineering"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#4DD5E5] hover:text-[#7DE2EE] transition-colors"
-                >
-                  <span>Explore AI Engineering</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <div className="relative z-10 px-8 sm:px-10 py-6 border-t border-[#4DD5E5]/22 bg-[#07101C]/75 backdrop-blur-sm">
+                  <Link
+                    href="/ai-engineering"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#4DD5E5] hover:text-[#7DE2EE] transition-colors"
+                  >
+                    <span>Explore AI Engineering</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
-            </div>
+            </RevealOnScroll>
           </div>
         </div>
       </section>
 
-      {/* Section 4 — Technical Capabilities (Interactive Connected System) */}
-      <section className="py-20 lg:py-28 border-b border-[#9BAEC1]/12 bg-[#0B1422]">
-        <div className="max-w-7xl mx-auto px-6 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      {/* Section 4 — Interactive Technical Capabilities Blueprint Suite */}
+      <section className="relative py-24 lg:py-32 bg-[#091220] section-horizon-divider overflow-hidden">
+        {/* Subtle volumetric background halo behind interactive diagrams */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[520px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(77,213,229,0.08),rgba(86,141,255,0.05)_45%,transparent_72%)] blur-3xl"
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 space-y-14">
+          <RevealOnScroll className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-3">
-              <p className="text-xs font-mono text-[#4DD5E5]">Technical capabilities</p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F1F4F7]">
-                How the underlying components connect to solve business problems.
+              <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Technical capabilities</p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.09] text-[#F1F4F7]">
+                Systems architecture explained visually—from strategy to production.
               </h2>
-              <p className="text-base text-[#9BAEC1] leading-relaxed max-w-2xl">
-                Select a domain below to see how data, retrieval, models, orchestration, and governance operate together as a coherent system.
+              <p className="text-base text-[#A9BCCD] leading-relaxed max-w-2xl">
+                Explore interactive schematics across both practices to see how decision frameworks, retrieval pipelines, bounded workflows, data boundaries, and evaluation loops fit together.
               </p>
             </div>
 
             <figure className="lg:col-span-5">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-md border border-[#9BAEC1]/18 bg-[#080E18]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-[#4DD5E5]/28 bg-[#060C16] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
                 <img
                   src="/assets/aistudio/4_96cd040d.jpg"
                   alt="Schematic showing multi-source inputs converging through layered processing planes into a governed output node"
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center opacity-90"
+                  className="w-full h-full object-cover object-center opacity-95"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080E18]/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#060C16]/65 via-transparent to-transparent" />
               </div>
-              <figcaption className="mt-2 text-[11px] font-mono text-[#7C92A8]">
-                Conceptual architecture: multi-input convergence across layered system controls
+              <figcaption className="mt-2.5 text-[11px] font-mono text-[#7C92A8]">
+                Conceptual reference: multi-input convergence across layered system controls
               </figcaption>
             </figure>
-          </div>
+          </RevealOnScroll>
 
-          <CapabilityArchitectureMap />
+          <RevealOnScroll delayMs={80}>
+            <CapabilityArchitectureMap />
+          </RevealOnScroll>
         </div>
       </section>
 
-      {/* Section 5 — Applications and Business Outcomes (Varied Editorial Layout) */}
-      <section className="py-20 lg:py-28 border-b border-[#9BAEC1]/12 bg-[#080E18]">
-        <div className="max-w-7xl mx-auto px-6 space-y-14">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      {/* Section 5 — Illustrative Applications (Alternating Cinematic Split Showcases) */}
+      <section className="relative py-24 lg:py-32 bg-[#060B14] section-horizon-divider overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 space-y-20">
+          <RevealOnScroll className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-mono text-[#4DD5E5]">Illustrative applications</p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F1F4F7]">
+              <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Illustrative applications</p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.09] text-[#F1F4F7]">
                 Where intelligent systems create practical operational leverage.
               </h2>
             </div>
             <p className="max-w-md text-xs text-[#7C92A8] leading-relaxed">
-              These are representative application patterns illustrating what Syntellum can design and build. They are not client case studies or completed delivery claims.
+              Representative application patterns illustrating what Syntellum can design and build—not client case studies or completed delivery claims.
             </p>
-          </div>
+          </RevealOnScroll>
 
-          {/* Two Primary Featured Applications */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {FEATURED_APPLICATIONS.map((app) => (
-              <div
-                key={app.title}
-                className="bg-[#101B2A] border border-[#9BAEC1]/16 rounded-lg overflow-hidden flex flex-col justify-between"
-              >
-                <div>
-                  <div className="relative aspect-[16/7] w-full overflow-hidden bg-[#080E18]">
-                    <img
-                      src={app.image}
-                      alt={app.imageAlt}
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                      decoding="async"
-                      className={`w-full h-full ${app.imageClassName}`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#101B2A] via-[#101B2A]/40 to-transparent" />
-                  </div>
-
-                  <div className="p-8 sm:p-10 pb-0 space-y-3">
-                    <p className="text-xs font-mono text-[#4DD5E5]">{app.category}</p>
-                    <h3 className="text-2xl font-semibold text-[#F1F4F7] tracking-tight">
-                      {app.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#9BAEC1] leading-relaxed">
-                      {app.description}
-                    </p>
-                  </div>
-                </div>
-                <div className="p-8 sm:p-10 pt-6">
-                  <p className="pt-4 border-t border-[#9BAEC1]/12 text-xs font-mono text-[#7C92A8]">
-                    {app.pattern}
-                  </p>
+          {/* Featured Split 01 — Image Left / Copy Right */}
+          <RevealOnScroll>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7 group relative aspect-[16/9] rounded-xl overflow-hidden border border-[#4DD5E5]/28 bg-[#0A1424] shadow-[0_26px_70px_-24px_rgba(0,0,0,0.85)]">
+                <img
+                  src="/assets/aistudio/7_d07109a8.jpg"
+                  alt="Scattered data points converging into structured blue retrieval pathways"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center opacity-95 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#060B14]/70 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-[10px] font-mono text-[#B8D0E4]">
+                  <span>PATTERN 01 · UNSTRUCTURED → GROUNDED</span>
+                  <span className="text-[#4DD5E5]">ACL-FILTERED</span>
                 </div>
               </div>
-            ))}
-          </div>
 
-          {/* Four Secondary Applications (Typographic Hairline Rows) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 pt-2">
-            {SECONDARY_APPLICATIONS.map((app) => (
-              <div key={app.title} className="pt-5 border-t border-[#9BAEC1]/16 space-y-2">
-                <h3 className="text-lg font-semibold text-[#F1F4F7]">{app.title}</h3>
-                <p className="text-sm text-[#9BAEC1] leading-relaxed">{app.description}</p>
+              <div className="lg:col-span-5 space-y-5">
+                <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Knowledge Systems</p>
+                <h3 className="text-2xl sm:text-3xl font-semibold text-[#F1F4F7] tracking-tight">
+                  Enterprise knowledge discovery
+                </h3>
+                <p className="text-sm sm:text-base text-[#A9BCCD] leading-relaxed">
+                  Permission-aware retrieval across policies, technical manuals, contracts, and internal documentation—returning verifiable answers linked directly to approved source passages.
+                </p>
+                <div className="pt-3 border-t border-[#9BAEC1]/16 flex flex-wrap gap-x-5 gap-y-2 text-xs font-mono text-[#CBD7E3]">
+                  <span>Hybrid RAG</span>
+                  <span className="text-[#4DD5E5]">·</span>
+                  <span>Document ACL</span>
+                  <span className="text-[#4DD5E5]">·</span>
+                  <span>Source citations</span>
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 6 — Industries (Interactive Dossier) */}
-      <section className="py-20 lg:py-28 border-b border-[#9BAEC1]/12 bg-[#0B1422]">
-        <div className="max-w-7xl mx-auto px-6 space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-mono text-[#4DD5E5]">Industries</p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F1F4F7]">
-                Focused on complex, document- and workflow-intensive sectors.
-              </h2>
             </div>
-            <p className="max-w-md text-xs text-[#7C92A8] leading-relaxed">
-              Target application domains aligned with our capabilities—not presented as verified client sector references.
-            </p>
-          </div>
+          </RevealOnScroll>
 
-          <IndustriesShowcase />
+          {/* Featured Split 02 — Reversed Copy Left / Image Right */}
+          <RevealOnScroll>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-5 lg:order-1 order-2 space-y-5">
+                <p className="text-xs font-mono text-[#568DFF] tracking-wider">Document Intelligence</p>
+                <h3 className="text-2xl sm:text-3xl font-semibold text-[#F1F4F7] tracking-tight">
+                  Intelligent document processing
+                </h3>
+                <p className="text-sm sm:text-base text-[#A9BCCD] leading-relaxed">
+                  Structured extraction and cross-checking of complex RFQs, commercial invoices, shipping manifests, and disclosures, routing uncertain items directly to human review.
+                </p>
+                <div className="pt-3 border-t border-[#9BAEC1]/16 flex flex-wrap gap-x-5 gap-y-2 text-xs font-mono text-[#CBD7E3]">
+                  <span>Layout parsing</span>
+                  <span className="text-[#568DFF]">·</span>
+                  <span>Schema checks</span>
+                  <span className="text-[#568DFF]">·</span>
+                  <span>Exception queue</span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 lg:order-2 order-1 group relative aspect-[16/9] rounded-xl overflow-hidden border border-[#568DFF]/30 bg-[#0A1424] shadow-[0_26px_70px_-24px_rgba(0,0,0,0.85)]">
+                <img
+                  src="/assets/aistudio/9_73e26399.jpg"
+                  alt="Documents, folders, and structured schemas flowing into a connected knowledge graph"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center opacity-90 saturate-[0.78] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-tl from-[#060B14]/75 via-[#060B14]/15 to-transparent" />
+                <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-[10px] font-mono text-[#B8D0E4]">
+                  <span>PATTERN 02 · DOCUMENTS → STRUCTURED GRAPH</span>
+                  <span className="text-[#568DFF]">HUMAN REVIEW</span>
+                </div>
+              </div>
+            </div>
+          </RevealOnScroll>
+
+          {/* Four Secondary Applications — Open Unboxed Architectural Strip */}
+          <RevealOnScroll className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 pt-4">
+            {SECONDARY_APPLICATIONS.map((app) => (
+              <div key={app.title} className="pt-5 border-t border-[#9BAEC1]/22 space-y-2.5 group">
+                <span className="text-[11px] font-mono text-[#4DD5E5] tabular-nums">{app.index}</span>
+                <h3 className="text-lg font-semibold text-[#F1F4F7] group-hover:text-[#7DE2EE] transition-colors">
+                  {app.title}
+                </h3>
+                <p className="text-sm text-[#A9BCCD] leading-relaxed">{app.description}</p>
+              </div>
+            ))}
+          </RevealOnScroll>
         </div>
       </section>
 
-      {/* Section 7 — Our Approach (Interactive 6-Stage Delivery Lifecycle) */}
-      <section className="relative overflow-hidden py-20 lg:py-28 border-b border-[#9BAEC1]/12 bg-[#080E18]">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <img
-            src="/assets/aistudio/11_159ea59b.jpg"
-            alt=""
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-cover object-center opacity-22"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#080E18] via-[#080E18]/86 to-[#080E18]" />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-6 space-y-12">
-          <div className="max-w-3xl space-y-3">
-            <p className="text-xs font-mono text-[#4DD5E5]">Our approach</p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F1F4F7]">
-              Six disciplined stages from discovery to ongoing optimisation.
-            </h2>
-            <p className="text-base text-[#9BAEC1] leading-relaxed">
-              Select any stage to inspect its purpose, primary focus, and decision gate. Engagements enter at the stage appropriate to your current readiness.
-            </p>
-          </div>
-
-          <InteractiveLifecycleDiagram />
-        </div>
-      </section>
-
-      {/* Section 8 — Why Syntellum (Working Principles) */}
-      <section className="relative overflow-hidden py-20 lg:py-28 border-b border-[#9BAEC1]/12 bg-[#0B1422]">
+      {/* Section 6 — Industries (Immersive Glass Atrium Dossier) */}
+      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322] section-horizon-divider">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/8_9f6a1374.jpg"
@@ -549,50 +576,119 @@ export function HomePage() {
             referrerPolicy="no-referrer"
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover object-center opacity-18"
+            className="w-full h-full object-cover object-center opacity-32"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B1422]/90 via-[#0B1422]/84 to-[#0B1422]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A1322] via-[#0A1322]/78 to-[#0A1322]" />
         </div>
-        <div className="relative max-w-7xl mx-auto px-6 space-y-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-3">
-              <p className="text-xs font-mono text-[#4DD5E5]">Why Syntellum</p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F1F4F7]">
-                Working principles designed for long-term credibility.
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 space-y-12">
+          <RevealOnScroll className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-2xl space-y-3">
+              <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Industries</p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.09] text-[#F1F4F7]">
+                Focused on complex, document- and workflow-intensive sectors.
               </h2>
             </div>
-            <div className="lg:col-span-5 flex lg:justify-end">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4DD5E5] hover:text-[#7DE2EE] transition-colors"
-              >
-                <span>About Syntellum Systems</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
+            <p className="max-w-md text-xs text-[#8CA2B8] leading-relaxed">
+              Target application domains aligned with our capabilities—not presented as verified client sector references.
+            </p>
+          </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
-            {WORKING_PRINCIPLES.map((principle) => (
-              <div
-                key={principle.number}
-                className="pt-5 border-t border-[#9BAEC1]/18 space-y-2.5"
-              >
-                <span className="text-xs font-mono text-[#7C92A8] tabular-nums">
-                  {principle.number}
-                </span>
-                <h3 className="text-lg font-semibold text-[#F1F4F7] tracking-tight">
-                  {principle.title}
-                </h3>
-                <p className="text-sm text-[#9BAEC1] leading-relaxed">{principle.body}</p>
+          <RevealOnScroll delayMs={80}>
+            <IndustriesShowcase />
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      {/* Section 7 — Our Approach (Vanishing-Point Corridor Stage) */}
+      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#060B14] section-horizon-divider">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <img
+            src="/assets/aistudio/11_159ea59b.jpg"
+            alt=""
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center opacity-44"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#060B14] via-[#060B14]/68 to-[#060B14]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,11,20,0.22),rgba(6,11,20,0.86)_75%)]" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 space-y-12">
+          <RevealOnScroll className="max-w-3xl space-y-3">
+            <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Our approach</p>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.09] text-[#F1F4F7]">
+              Six disciplined stages from discovery to ongoing optimisation.
+            </h2>
+            <p className="text-base text-[#C0CFDE] leading-relaxed">
+              Select any stage to inspect its purpose, primary focus, and decision gate. Engagements enter at the stage appropriate to your current readiness.
+            </p>
+          </RevealOnScroll>
+
+          <RevealOnScroll delayMs={80}>
+            <InteractiveLifecycleDiagram />
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      {/* Section 8 — Why Syntellum (Illuminated Pavilion Manifesto) */}
+      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322] section-horizon-divider">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <img
+            src="/assets/aistudio/1_84a0699e.jpg"
+            alt=""
+            referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-center opacity-36"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1322] via-[#0A1322]/78 to-[#0A1322]/64" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A1322] via-transparent to-[#0A1322]/70" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <RevealOnScroll className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+              <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Why Syntellum</p>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.09] text-[#F1F4F7]">
+                Working principles designed for long-term credibility.
+              </h2>
+              <p className="text-base text-[#B8C9DA] leading-relaxed">
+                Serious AI engineering relies on candor, clear boundaries, and systems built to endure real operational scrutiny—not hype cycles or brittle demonstrations.
+              </p>
+              <div className="pt-2">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#4DD5E5] hover:text-[#7DE2EE] transition-colors"
+                >
+                  <span>About Syntellum Systems</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
-            ))}
+            </RevealOnScroll>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8">
+              {WORKING_PRINCIPLES.map((principle, idx) => (
+                <RevealOnScroll key={principle.number} delayMs={idx * 55}>
+                  <div className="h-full pt-5 border-t border-[#4DD5E5]/28 bg-[#070E1A]/42 backdrop-blur-sm p-5 rounded-b-md space-y-2.5 group hover:border-[#4DD5E5]/70 transition-colors">
+                    <span className="text-xs font-mono text-[#4DD5E5] tabular-nums">
+                      {principle.number}
+                    </span>
+                    <h3 className="text-lg font-semibold text-[#F1F4F7] tracking-tight">
+                      {principle.title}
+                    </h3>
+                    <p className="text-sm text-[#B0C2D4] leading-relaxed">{principle.body}</p>
+                  </div>
+                </RevealOnScroll>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Section 9 — Distinctive Closing CTA */}
-      <section className="relative overflow-hidden bg-[#080E18] py-24 lg:py-32">
+      {/* Section 9 — Cinematic Horizon Closing CTA */}
+      <section className="relative overflow-hidden bg-[#060B14] py-28 lg:py-36 section-horizon-divider">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/6_5b22c27c.jpg"
@@ -600,48 +696,52 @@ export function HomePage() {
             referrerPolicy="no-referrer"
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover object-center opacity-45"
+            className="w-full h-full object-cover object-center opacity-62"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#080E18] via-[#080E18]/72 to-[#080E18]/88" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,14,24,0.45),rgba(8,14,24,0.88)_75%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#060B14] via-[#060B14]/60 to-[#060B14]/88" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,11,20,0.34),rgba(6,11,20,0.88)_74%)]" />
         </div>
-        {/* Controlled luminous horizon accent */}
+
+        {/* Controlled luminous horizon sweep */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#4DD5E5]/70 to-transparent horizon-accent"
-        />
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px overflow-hidden"
+        >
+          <div className="w-full h-full bg-gradient-to-r from-transparent via-[#4DD5E5]/85 to-transparent horizon-accent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/75 to-transparent horizon-sweep" />
+        </div>
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -bottom-32 -translate-x-1/2 w-[720px] h-[260px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(77,213,229,0.12),rgba(86,141,255,0.05)_45%,transparent_72%)] blur-2xl"
+          className="pointer-events-none absolute left-1/2 -bottom-28 -translate-x-1/2 w-[820px] h-[280px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(77,213,229,0.2),rgba(86,141,255,0.08)_46%,transparent_72%)] blur-3xl volumetric-beam"
         />
 
-        <div className="relative max-w-4xl mx-auto px-6 text-center space-y-7">
-          <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">
+        <RevealOnScroll className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-8">
+          <p className="text-xs font-mono text-[#4DD5E5] tracking-[0.18em] uppercase">
             Start a substantive conversation
           </p>
-          <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.025em] leading-[1.08] text-[#F1F4F7]">
+          <h2 className="text-3xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.03em] leading-[1.06] text-[#F1F4F7]">
             Let&apos;s turn your AI opportunity into something real.
           </h2>
-          <p className="text-base sm:text-lg text-[#9BAEC1] max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-[#C4D3E2] max-w-2xl mx-auto leading-relaxed">
             Have an AI challenge, an idea worth exploring or an existing system that needs to become more intelligent? Let&apos;s discuss what can be built.
           </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+          <div className="pt-3 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-[#080E18] bg-[#4DD5E5] rounded-sm hover:bg-[#7DE2EE] transition-colors duration-150 whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-8 py-4 text-sm font-semibold text-[#060B14] bg-[#4DD5E5] rounded-sm hover:bg-[#7DE2EE] cta-luminous whitespace-nowrap"
             >
               <span>Discuss an AI Challenge</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <Link
               href="/ai-consultancy"
-              className="inline-flex items-center gap-1.5 px-5 py-3.5 text-sm font-medium text-[#CBD7E3] hover:text-[#F1F4F7] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-6 py-4 text-sm font-medium text-[#F1F4F7] bg-[#0B1525]/65 backdrop-blur-sm border border-[#9BAEC1]/28 rounded-sm hover:border-[#4DD5E5]/60 hover:text-[#4DD5E5] transition-colors whitespace-nowrap"
             >
               <span>Explore AI Consultancy</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-        </div>
+        </RevealOnScroll>
       </section>
     </div>
   );

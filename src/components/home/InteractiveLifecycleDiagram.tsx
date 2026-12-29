@@ -7,27 +7,36 @@ export function InteractiveLifecycleDiagram() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const activeStage = DELIVERY_LIFECYCLE[selectedIdx];
   const isEngineering = selectedIdx >= 3;
+  const progressPercent = (selectedIdx / (DELIVERY_LIFECYCLE.length - 1)) * 100;
 
   return (
-    <div className="bg-[#101B2A] border border-[#9BAEC1]/16 rounded-lg overflow-hidden">
-      {/* Top Animated 6-Stage Track (Desktop) */}
-      <div className="p-5 sm:p-8 border-b border-[#9BAEC1]/12">
+    <div className="arch-frame rounded-lg overflow-hidden">
+      {/* Top Animated 6-Stage Track */}
+      <div className="p-6 sm:p-10 border-b border-[#9BAEC1]/14 bg-[#070E19]/75 backdrop-blur-sm">
         <div className="relative">
-          {/* Connecting Baseline + Traveling Signal */}
+          {/* Connecting Baseline + Active Luminous Progress Conduit + Animated Signal */}
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute left-10 right-10 top-[22px] h-[2px] bg-[#9BAEC1]/18 pointer-events-none"
+          >
+            <div
+              className="h-full bg-gradient-to-r from-[#568DFF] to-[#4DD5E5] transition-all duration-500 ease-out shadow-[0_0_12px_rgba(77,213,229,0.65)]"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
           <svg
             aria-hidden="true"
             viewBox="0 0 1000 12"
             preserveAspectRatio="none"
-            className="hidden md:block absolute left-8 right-8 top-5 h-3 w-[calc(100%-4rem)] pointer-events-none"
+            className="hidden md:block absolute left-10 right-10 top-[17px] h-3 w-[calc(100%-5rem)] pointer-events-none"
           >
-            <line x1="0" y1="6" x2="1000" y2="6" stroke="#9BAEC1" strokeOpacity="0.2" strokeWidth="1.5" />
             <line
               x1="0"
               y1="6"
               x2="1000"
               y2="6"
               stroke="#4DD5E5"
-              strokeWidth="2"
+              strokeWidth="2.4"
               className="lifecycle-signal"
             />
           </svg>
@@ -35,11 +44,13 @@ export function InteractiveLifecycleDiagram() {
           <div
             role="tablist"
             aria-label="Six-stage delivery lifecycle"
-            className="relative grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"
+            className="relative grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4"
           >
             {DELIVERY_LIFECYCLE.map((stage, idx) => {
               const selected = idx === selectedIdx;
+              const completed = idx < selectedIdx;
               const engStage = idx >= 3;
+              const accentColor = engStage ? '#4DD5E5' : '#568DFF';
               return (
                 <button
                   key={stage.slug}
@@ -49,29 +60,36 @@ export function InteractiveLifecycleDiagram() {
                   aria-selected={selected}
                   aria-controls={`stage-panel-${stage.slug}`}
                   onClick={() => setSelectedIdx(idx)}
-                  className="group flex flex-col items-center text-center gap-2.5 focus:outline-none cursor-pointer"
+                  className="group flex flex-col items-center text-center gap-3 focus:outline-none cursor-pointer"
                 >
                   <span
-                    className={`relative z-10 w-11 h-11 rounded-full border flex items-center justify-center font-mono text-xs tabular-nums transition-colors duration-150 ${
+                    className={`relative z-10 w-12 h-12 rounded-full border flex items-center justify-center font-mono text-xs tabular-nums transition-all duration-200 ${
                       selected
                         ? engStage
-                          ? 'bg-[#4DD5E5] border-[#4DD5E5] text-[#080E18] font-semibold'
-                          : 'bg-[#568DFF] border-[#568DFF] text-[#080E18] font-semibold'
-                        : 'bg-[#080E18] border-[#9BAEC1]/28 text-[#9BAEC1] group-hover:border-[#4DD5E5] group-hover:text-[#F1F4F7]'
+                          ? 'bg-[#4DD5E5] border-[#4DD5E5] text-[#080E18] font-semibold scale-110 shadow-[0_0_24px_rgba(77,213,229,0.65)]'
+                          : 'bg-[#568DFF] border-[#568DFF] text-[#080E18] font-semibold scale-110 shadow-[0_0_24px_rgba(86,141,255,0.65)]'
+                        : completed
+                          ? 'bg-[#12263F] border-[#4DD5E5]/60 text-[#4DD5E5]'
+                          : 'bg-[#080E18] border-[#9BAEC1]/28 text-[#9BAEC1] group-hover:border-[#4DD5E5] group-hover:text-[#F1F4F7]'
                     }`}
                   >
                     {stage.number}
                   </span>
-                  <span
-                    className={`text-sm font-semibold transition-colors ${
-                      selected ? 'text-[#F1F4F7]' : 'text-[#9BAEC1] group-hover:text-[#F1F4F7]'
-                    }`}
-                  >
-                    {stage.name}
-                  </span>
-                  <span className="text-[10px] font-mono text-[#7C92A8]">
-                    {engStage ? 'Engineering' : 'Consultancy'}
-                  </span>
+                  <div className="space-y-0.5">
+                    <span
+                      className={`block text-sm font-semibold transition-colors ${
+                        selected ? 'text-[#F1F4F7]' : 'text-[#9BAEC1] group-hover:text-[#F1F4F7]'
+                      }`}
+                    >
+                      {stage.name}
+                    </span>
+                    <span
+                      className="block text-[10px] font-mono tracking-wide"
+                      style={{ color: selected ? accentColor : '#7C92A8' }}
+                    >
+                      {engStage ? 'Engineering' : 'Consultancy'}
+                    </span>
+                  </div>
                 </button>
               );
             })}
@@ -85,39 +103,50 @@ export function InteractiveLifecycleDiagram() {
         id={`stage-panel-${activeStage.slug}`}
         aria-labelledby={`stage-tab-${activeStage.slug}`}
         key={activeStage.slug}
-        className="p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-[#0C1524]/70 panel-reveal"
+        className="p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start bg-[#0A1322]/85 backdrop-blur-sm panel-reveal"
       >
         <div className="lg:col-span-5 space-y-3">
           <p
-            className={`text-xs font-mono ${
+            className={`text-xs font-mono tracking-wider ${
               isEngineering ? 'text-[#4DD5E5]' : 'text-[#568DFF]'
             }`}
           >
             Stage {activeStage.number} · {isEngineering ? 'AI Engineering Focus' : 'AI Consultancy Focus'}
           </p>
-          <h3 className="text-2xl sm:text-3xl font-semibold text-[#F1F4F7] tracking-tight">
+          <h3 className="text-2xl sm:text-4xl font-semibold text-[#F1F4F7] tracking-tight">
             {activeStage.name}
           </h3>
-          <p className="text-sm sm:text-base text-[#9BAEC1] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#CBD7E3]/90 leading-relaxed">
             {activeStage.summary}
           </p>
         </div>
 
-        <div className="lg:col-span-4 space-y-2.5">
-          <p className="text-xs font-mono text-[#7C92A8]">Core focus</p>
-          <ul className="space-y-2 text-sm text-[#9BAEC1]">
+        <div className="lg:col-span-4 space-y-3">
+          <p className="text-xs font-mono text-[#7C92A8] tracking-wider uppercase">Core focus</p>
+          <ul className="space-y-2.5 text-sm text-[#9BAEC1]">
             {activeStage.focus.map((f) => (
-              <li key={f} className="leading-relaxed">
-                — {f}
+              <li key={f} className="leading-relaxed pt-2 border-t border-[#9BAEC1]/12 first:border-t-0 first:pt-0">
+                {f}
               </li>
             ))}
           </ul>
         </div>
 
         <div className="lg:col-span-3 space-y-5">
-          <div className="bg-[#101B2A] border border-[#9BAEC1]/16 rounded-sm p-4 space-y-1.5">
-            <p className="text-[11px] font-mono text-[#4DD5E5]">Decision gate</p>
-            <p className="text-xs sm:text-sm text-[#F1F4F7]/90 leading-relaxed">
+          <div
+            className={`rounded-md p-5 space-y-1.5 border ${
+              isEngineering
+                ? 'bg-[#0D2131] border-[#4DD5E5]/38'
+                : 'bg-[#101F3A] border-[#568DFF]/38'
+            }`}
+          >
+            <p
+              className="text-[11px] font-mono tracking-wider"
+              style={{ color: isEngineering ? '#4DD5E5' : '#568DFF' }}
+            >
+              Decision gate
+            </p>
+            <p className="text-xs sm:text-sm text-[#F1F4F7]/92 leading-relaxed">
               {activeStage.decisionGate}
             </p>
           </div>
