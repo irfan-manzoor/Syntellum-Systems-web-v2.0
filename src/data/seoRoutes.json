@@ -1,0 +1,143 @@
+{
+  "baseUrl": "https://syntellum.si",
+  "siteName": "Syntellum Systems",
+  "defaultImage": "/assets/aistudio/3_0c81c193.jpg",
+  "routes": [
+    {
+      "path": "/",
+      "title": "Syntellum Systems | AI Consultancy & Engineering",
+      "description": "Specialised AI consultancy and engineering helping US and European organisations turn AI ambition into reliable production systems.",
+      "ogType": "website",
+      "schemaType": "WebPage",
+      "image": "/assets/aistudio/3_0c81c193.jpg",
+      "imageCaption": "Syntellum Systems — Specialised AI Consultancy and Engineering",
+      "changefreq": "weekly",
+      "priority": "1.0",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" }
+      ]
+    },
+    {
+      "path": "/ai-consultancy",
+      "title": "AI Consultancy & Strategy | Syntellum Systems",
+      "description": "AI strategy, readiness assessments, use-case prioritisation, solution architecture, and responsible governance for enterprise and mid-market teams.",
+      "ogType": "website",
+      "schemaType": "Service",
+      "serviceType": "AI Consultancy",
+      "image": "/assets/aistudio/10_dab313ab.jpg",
+      "imageCaption": "Syntellum Systems AI Consultancy Practice",
+      "changefreq": "weekly",
+      "priority": "0.95",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "AI Consultancy", "path": "/ai-consultancy" }
+      ]
+    },
+    {
+      "path": "/ai-engineering",
+      "title": "AI Engineering & LLM Systems | Syntellum Systems",
+      "description": "Design, build, and operate production LLM, RAG, bounded agentic workflows, applied ML, data pipelines, and evaluation systems.",
+      "ogType": "website",
+      "schemaType": "Service",
+      "serviceType": "AI Engineering",
+      "image": "/assets/aistudio/12_e9965be2.jpg",
+      "imageCaption": "Syntellum Systems AI Engineering Practice",
+      "changefreq": "weekly",
+      "priority": "0.95",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "AI Engineering", "path": "/ai-engineering" }
+      ]
+    },
+    {
+      "path": "/industries",
+      "title": "Industries & AI Applications | Syntellum Systems",
+      "description": "Illustrative AI application patterns for financial services, manufacturing, logistics and supply chain, and software organisations.",
+      "ogType": "website",
+      "schemaType": "CollectionPage",
+      "image": "/assets/aistudio/8_9f6a1374.jpg",
+      "imageCaption": "Priority industries and illustrative AI applications",
+      "changefreq": "monthly",
+      "priority": "0.85",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Industries", "path": "/industries" }
+      ]
+    },
+    {
+      "path": "/approach",
+      "title": "Our Six-Stage Approach | Syntellum Systems",
+      "description": "Discover, assess, architect, engineer, deploy, and optimise—our disciplined AI delivery lifecycle with explicit decision gates.",
+      "ogType": "website",
+      "schemaType": "WebPage",
+      "image": "/assets/aistudio/11_159ea59b.jpg",
+      "imageCaption": "Six-stage AI consultancy and engineering lifecycle",
+      "changefreq": "monthly",
+      "priority": "0.8",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Our Approach", "path": "/approach" }
+      ]
+    },
+    {
+      "path": "/insights",
+      "title": "Insights & Perspectives | Syntellum Systems",
+      "description": "Editorial index for practical writing on AI strategy, enterprise architecture, RAG, evaluation, data foundations, and responsible AI.",
+      "ogType": "website",
+      "schemaType": "CollectionPage",
+      "image": "/assets/aistudio/7_d07109a8.jpg",
+      "imageCaption": "Syntellum Systems Insights and Editorial Standards",
+      "changefreq": "weekly",
+      "priority": "0.75",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Insights", "path": "/insights" }
+      ]
+    },
+    {
+      "path": "/about",
+      "title": "About Syntellum Systems | AI Consultancy",
+      "description": "Learn about Syntellum Systems, our two integrated practices, engineering-led philosophy, and transparent operating standards.",
+      "ogType": "website",
+      "schemaType": "AboutPage",
+      "image": "/assets/aistudio/1_84a0699e.jpg",
+      "imageCaption": "About Syntellum Systems",
+      "changefreq": "monthly",
+      "priority": "0.75",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "About", "path": "/about" }
+      ]
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy & Security Principles | Syntellum Systems",
+      "description": "Review our website privacy notice and honest distinction between security principles, architecture controls, and formal certifications.",
+      "ogType": "website",
+      "schemaType": "WebPage",
+      "image": "/assets/aistudio/5_f4140c3b.jpg",
+      "imageCaption": "Privacy and security engineering principles",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Privacy & Security", "path": "/privacy" }
+      ]
+    },
+    {
+      "path": "/contact",
+      "title": "Discuss an AI Challenge | Contact Syntellum",
+      "description": "Start a direct business enquiry with Syntellum Systems regarding AI consultancy, architecture, or production AI engineering.",
+      "ogType": "website",
+      "schemaType": "ContactPage",
+      "image": "/assets/aistudio/6_5b22c27c.jpg",
+      "imageCaption": "Contact Syntellum Systems",
+      "changefreq": "weekly",
+      "priority": "0.9",
+      "breadcrumbs": [
+        { "name": "Home", "path": "/" },
+        { "name": "Contact", "path": "/contact" }
+      ]
+    }
+  ]
+}
