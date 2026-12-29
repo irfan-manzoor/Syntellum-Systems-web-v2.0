@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
+import { INTELLIGENCE_STRATA, type StratumId } from '../architecture/IntelligenceArchitectureMotif.tsx';
 
-interface SystemLayer {
-  id: 'sources' | 'models' | 'orchestration' | 'workflows' | 'outcomes';
-  index: string;
-  label: string;
-  shortLabel: string;
+interface LayerGeometry {
+  id: StratumId;
   summary: string;
   detail: string;
   nodes: string[];
@@ -12,80 +11,88 @@ interface SystemLayer {
   baseY: number;
 }
 
-const SYSTEM_LAYERS: SystemLayer[] = [
+const LAYER_GEOMETRY: LayerGeometry[] = [
   {
-    id: 'outcomes',
-    index: '05',
-    label: 'Operational Outcomes',
-    shortLabel: 'Outcomes',
+    id: '05',
     summary: 'Traceable decisions · Cycle-time leverage',
     detail:
-      'Continuous telemetry and regression evaluation verify system reliability, cost predictability, and practical value long after deployment.',
+      'Continuous telemetry and regression evaluation verify system reliability, unit economics, and practical operational value long after launch.',
     nodes: ['Evaluation', 'Audit', 'Value'],
-    accent: '#4DD5E5',
+    accent: '#568DFF',
     baseY: 56,
   },
   {
-    id: 'workflows',
-    index: '04',
-    label: 'Applications & Workflows',
-    shortLabel: 'Workflows',
+    id: '04',
     summary: 'Copilots · Document triage · Exception queues',
     detail:
-      'Intelligence embeds directly inside daily operational tools so specialist teams verify evidence, resolve edge cases, and keep systems synchronized.',
+      'Intelligence embeds directly inside daily operational tools so specialist teams verify evidence, resolve edge cases, and keep systems synchronised.',
     nodes: ['Copilots', 'Triage', 'APIs'],
-    accent: '#568DFF',
+    accent: '#4DD5E5',
     baseY: 132,
   },
   {
-    id: 'orchestration',
-    index: '03',
-    label: 'Orchestration & Control',
-    shortLabel: 'Orchestration',
-    summary: 'Bounded agents · RBAC · Human checkpoints',
+    id: '03',
+    summary: 'Bounded workflows · RBAC · Human checkpoints',
     detail:
-      'Deterministic state rules manage tool permissions, rate limits, fallback logic, and confidence-based human escalation before actions fire.',
+      'Deterministic state rules manage tool permissions, rate limits, fallback logic, and confidence-based human escalation before actions execute.',
     nodes: ['State', 'Guardrails', 'Approvals'],
-    accent: '#4DD5E5',
+    accent: '#568DFF',
     baseY: 208,
   },
   {
-    id: 'models',
-    index: '02',
-    label: 'AI Models & Retrieval Core',
-    shortLabel: 'Models & RAG',
+    id: '02',
     summary: 'Hybrid RAG · LLMs · Applied ML',
     detail:
       'Permission-aware indexing pairs lexical and semantic retrieval with appropriate model tiers, citation grounding, and strict schema validation.',
     nodes: ['Vector', 'LLM Core', 'Applied ML'],
-    accent: '#568DFF',
+    accent: '#4DD5E5',
     baseY: 284,
   },
   {
-    id: 'sources',
-    index: '01',
-    label: 'Enterprise Data & Systems',
-    shortLabel: 'Data Sources',
+    id: '01',
     summary: 'ERP · CRM · Documents · Event streams',
     detail:
-      'Validated ingestion pipelines normalize structured records and unstructured documents inside client-controlled security boundaries.',
+      'Validated ingestion pipelines normalise structured records and unstructured documents inside client-controlled security boundaries.',
     nodes: ['ERP/CRM', 'Docs', 'Streams'],
     accent: '#4DD5E5',
     baseY: 360,
   },
 ];
 
-// Layers displayed from top (05 Outcomes) down to foundation (01 Enterprise Data) so visual reads like an ascending architectural stack
-const DEFAULT_LAYER_ID: SystemLayer['id'] = 'orchestration';
+// Activation order runs bottom-up: 01 Information -> 05 Outcomes
+const ACTIVATION_SEQUENCE: StratumId[] = ['01', '02', '03', '04', '05'];
 
 export function HeroIntelligenceVisual() {
-  const [activeId, setActiveId] = useState<SystemLayer['id']>(DEFAULT_LAYER_ID);
+  const [activeId, setActiveId] = useState<StratumId>('02');
+  const [autoPlay, setAutoPlay] = useState(true);
   const stageRef = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const targetRef = useRef({ rx: 0, ry: 0 });
   const currentRef = useRef({ rx: 0, ry: 0 });
 
-  const activeLayer = SYSTEM_LAYERS.find((l) => l.id === activeId) || SYSTEM_LAYERS[2];
+  const activeMeta = INTELLIGENCE_STRATA.find((s) => s.id === activeId) || INTELLIGENCE_STRATA[1];
+  const activeGeo = LAYER_GEOMETRY.find((l) => l.id === activeId) || LAYER_GEOMETRY[3];
+  const activeSeqIdx = ACTIVATION_SEQUENCE.indexOf(activeId);
+
+  // Progressive bottom-up activation cycle (paused on user interaction or reduced motion)
+  useEffect(() => {
+    if (!autoPlay) return;
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveId((prev) => {
+        const idx = ACTIVATION_SEQUENCE.indexOf(prev);
+        return ACTIVATION_SEQUENCE[(idx + 1) % ACTIVATION_SEQUENCE.length];
+      });
+    }, 3200);
+
+    return () => window.clearInterval(timer);
+  }, [autoPlay]);
 
   // Smooth lerped pointer parallax on desktop (disabled on touch and reduced motion)
   useEffect(() => {
@@ -105,8 +112,8 @@ export function HeroIntelligenceVisual() {
       const nx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
       const ny = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
       targetRef.current = {
-        rx: Math.max(-1, Math.min(1, -ny)) * 4.5,
-        ry: Math.max(-1, Math.min(1, nx)) * 6.5,
+        rx: Math.max(-1, Math.min(1, -ny)) * 4.2,
+        ry: Math.max(-1, Math.min(1, nx)) * 6,
       };
     };
 
@@ -134,26 +141,35 @@ export function HeroIntelligenceVisual() {
     };
   }, []);
 
+  const selectLayer = (id: StratumId) => {
+    setAutoPlay(false);
+    setActiveId(id);
+  };
+
   return (
     <div ref={stageRef} className="relative w-full flex flex-col items-center">
-      {/* Volumetric ambient glow & architectural perspective floor anchored beneath stack */}
+      {/* Subtle signature motif header tag */}
+      <div className="relative z-10 w-full max-w-[600px] flex items-center justify-between text-[10px] font-mono text-[#8AA0B8] tracking-[0.14em] uppercase mb-1 px-2">
+        <span>The Intelligence Architecture</span>
+        <span className="text-[#4DD5E5]">Strata 01 → 05</span>
+      </div>
+
+      {/* Volumetric ambient glow & architectural perspective floor */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-6 top-2 bottom-20 bg-[radial-gradient(ellipse_62%_58%_at_52%_48%,rgba(77,213,229,0.22),rgba(86,141,255,0.10)_46%,transparent_72%)] blur-3xl volumetric-beam"
+        className="pointer-events-none absolute -inset-x-6 top-6 bottom-20 bg-[radial-gradient(ellipse_62%_56%_at_52%_50%,rgba(77,213,229,0.20),rgba(86,141,255,0.10)_46%,transparent_72%)] blur-3xl volumetric-beam"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-4 bottom-20 h-36 overflow-hidden opacity-60 hidden sm:block"
+        className="pointer-events-none absolute inset-x-4 bottom-20 h-32 overflow-hidden opacity-55 hidden sm:block"
       >
-        <div className="perspective-floor w-full h-56" />
+        <div className="perspective-floor w-full h-52" />
       </div>
 
       {/* Unboxed 3D Isometric Spatial Stack */}
       <div
         className="relative w-full max-w-[660px]"
-        style={{
-          perspective: '1250px',
-        }}
+        style={{ perspective: '1280px' }}
       >
         <div
           className="relative will-change-transform"
@@ -163,51 +179,47 @@ export function HeroIntelligenceVisual() {
           }}
         >
           <svg
-            viewBox="0 0 640 470"
+            viewBox="0 0 640 468"
             className="w-full h-auto block select-none overflow-visible"
             role="img"
-            aria-labelledby="hero-3d-title hero-3d-desc"
+            aria-labelledby="hero-arch-title hero-arch-desc"
           >
-            <title id="hero-3d-title">Three-Dimensional Intelligent Enterprise System Architecture</title>
-            <desc id="hero-3d-desc">
-              Interactive isometric five-layer system stack ascending from enterprise data and systems through AI models and retrieval, orchestration and control, operational workflows, to measurable business outcomes.
+            <title id="hero-arch-title">The Intelligence Architecture — Five-Layer System Stack</title>
+            <desc id="hero-arch-desc">
+              Interactive isometric five-layer diagram showing progressive activation from enterprise information sources through AI models and retrieval, orchestration and control, operational workflows, to business outcomes.
             </desc>
 
             <defs>
-              {/* Luminous active glass plane gradient */}
-              <linearGradient id="slab-top-active-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#1D4A68" stopOpacity="0.82" />
-                <stop offset="50%" stopColor="#102C44" stopOpacity="0.72" />
-                <stop offset="100%" stopColor="#0D2236" stopOpacity="0.88" />
+              <linearGradient id="ia-slab-active-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#1D4A68" stopOpacity="0.86" />
+                <stop offset="52%" stopColor="#102C44" stopOpacity="0.76" />
+                <stop offset="100%" stopColor="#0C2134" stopOpacity="0.90" />
               </linearGradient>
-              <linearGradient id="slab-top-active-blue" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#1E3D72" stopOpacity="0.82" />
-                <stop offset="50%" stopColor="#102448" stopOpacity="0.72" />
-                <stop offset="100%" stopColor="#0C1C38" stopOpacity="0.88" />
+              <linearGradient id="ia-slab-active-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#1E3D72" stopOpacity="0.86" />
+                <stop offset="52%" stopColor="#102448" stopOpacity="0.76" />
+                <stop offset="100%" stopColor="#0C1C38" stopOpacity="0.90" />
               </linearGradient>
-              <linearGradient id="slab-top-idle" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#14263E" stopOpacity="0.58" />
-                <stop offset="100%" stopColor="#0A1424" stopOpacity="0.68" />
+              <linearGradient id="ia-slab-lit-below" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#152B44" stopOpacity="0.68" />
+                <stop offset="100%" stopColor="#0C1829" stopOpacity="0.78" />
               </linearGradient>
-              <linearGradient id="conduit-vert" x1="0%" y1="100%" x2="0%" y2="0%">
+              <linearGradient id="ia-slab-idle" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#112035" stopOpacity="0.50" />
+                <stop offset="100%" stopColor="#091220" stopOpacity="0.60" />
+              </linearGradient>
+              <linearGradient id="ia-conduit" x1="0%" y1="100%" x2="0%" y2="0%">
                 <stop offset="0%" stopColor="#4DD5E5" stopOpacity="0.95" />
-                <stop offset="50%" stopColor="#568DFF" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#4DD5E5" stopOpacity="0.95" />
+                <stop offset="55%" stopColor="#568DFF" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#568DFF" stopOpacity="0.95" />
               </linearGradient>
-              <linearGradient id="rim-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+              <linearGradient id="ia-rim" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#4DD5E5" stopOpacity="0" />
                 <stop offset="50%" stopColor="#4DD5E5" stopOpacity="0.95" />
                 <stop offset="100%" stopColor="#568DFF" stopOpacity="0" />
               </linearGradient>
-              <filter id="glow-soft" x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-              <filter id="glow-node" x="-80%" y="-80%" width="260%" height="260%">
-                <feGaussianBlur stdDeviation="3" result="blur" />
+              <filter id="ia-glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
                   <feMergeNode in="SourceGraphic" />
@@ -215,72 +227,61 @@ export function HeroIntelligenceVisual() {
               </filter>
             </defs>
 
-            {/* Orbital Focus Reticle behind central stack */}
-            <g opacity="0.28">
-              <ellipse
-                cx="312"
-                cy="240"
-                rx="286"
-                ry="168"
-                fill="none"
-                stroke="#4DD5E5"
-                strokeWidth="0.9"
-                strokeDasharray="6 10"
-              />
-              <ellipse
-                cx="312"
-                cy="240"
-                rx="264"
-                ry="152"
-                fill="none"
-                stroke="#568DFF"
-                strokeWidth="0.6"
-                strokeDasharray="2 14"
-              />
-            </g>
+            {/* Precision Outer Architectural Orbital Datum */}
+            <ellipse
+              cx="312"
+              cy="240"
+              rx="288"
+              ry="168"
+              fill="none"
+              stroke="#4DD5E5"
+              strokeOpacity="0.2"
+              strokeWidth="0.9"
+              strokeDasharray="6 10"
+            />
 
-            {/* Outer Evaluation Feedback Return Arc (Right Flank, ascending → descending loop) */}
+            {/* Right Flank: Continuous Evaluation Feedback Arc */}
             <path
-              d="M 548 92 C 618 92, 622 396, 548 396"
+              d="M 550 86 C 618 86, 620 394, 550 394"
               fill="none"
               stroke="#568DFF"
-              strokeOpacity="0.26"
-              strokeWidth="1.25"
-              strokeDasharray="4 6"
-            />
-            <path
-              d="M 548 92 C 618 92, 622 396, 548 396"
-              fill="none"
-              stroke="#4DD5E5"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              filter="url(#glow-soft)"
-              className="signal-line"
-            />
-            <text
-              x="616"
-              y="246"
-              fill="#7C92A8"
-              fontSize="9"
-              fontFamily="JetBrains Mono, monospace"
-              textAnchor="middle"
-              transform="rotate(90 616 246)"
-              letterSpacing="0.16em"
-            >
-              CONTINUOUS EVALUATION
-            </text>
-
-            {/* Left Spine — Security & Governance Envelope Rail */}
-            <path
-              d="M 74 398 C 12 398, 12 88, 74 88"
-              fill="none"
-              stroke="#4DD5E5"
-              strokeOpacity="0.22"
+              strokeOpacity="0.28"
               strokeWidth="1.2"
               strokeDasharray="4 6"
             />
             <path
-              d="M 74 398 C 12 398, 12 88, 74 88"
+              d="M 550 86 C 618 86, 620 394, 550 394"
+              fill="none"
+              stroke="#4DD5E5"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              filter="url(#ia-glow)"
+              className="signal-line"
+            />
+            <text
+              x="616"
+              y="242"
+              fill="#7C92A8"
+              fontSize="8.5"
+              fontFamily="JetBrains Mono, monospace"
+              textAnchor="middle"
+              transform="rotate(90 616 242)"
+              letterSpacing="0.16em"
+            >
+              EVALUATION LOOP
+            </text>
+
+            {/* Left Flank: Security & Governance Envelope Rail */}
+            <path
+              d="M 72 394 C 12 394, 12 86, 72 86"
+              fill="none"
+              stroke="#568DFF"
+              strokeOpacity="0.26"
+              strokeWidth="1.2"
+              strokeDasharray="4 6"
+            />
+            <path
+              d="M 72 394 C 12 394, 12 86, 72 86"
               fill="none"
               stroke="#568DFF"
               strokeWidth="2"
@@ -289,49 +290,52 @@ export function HeroIntelligenceVisual() {
             />
             <text
               x="22"
-              y="244"
+              y="242"
               fill="#7C92A8"
-              fontSize="9"
+              fontSize="8.5"
               fontFamily="JetBrains Mono, monospace"
               textAnchor="middle"
-              transform="rotate(-90 22 244)"
+              transform="rotate(-90 22 242)"
               letterSpacing="0.16em"
             >
-              SECURITY &amp; GOVERNANCE
+              GOVERNANCE ENVELOPE
             </text>
 
-            {/* Vertical Ascending Structural Pillars / Fiber Conduits */}
+            {/* Three Vertical Ascending Fiber Conduits */}
             {[164, 312, 460].map((cx, i) => (
               <g key={cx}>
                 <line
                   x1={cx}
                   y1="428"
                   x2={cx}
-                  y2="46"
-                  stroke="url(#conduit-vert)"
-                  strokeWidth={i === 1 ? '1.8' : '1.1'}
-                  strokeOpacity={i === 1 ? '0.32' : '0.18'}
+                  y2="48"
+                  stroke="url(#ia-conduit)"
+                  strokeWidth={i === 1 ? '1.8' : '1'}
+                  strokeOpacity={i === 1 ? '0.32' : '0.16'}
                 />
                 <line
                   x1={cx}
                   y1="428"
                   x2={cx}
-                  y2="46"
-                  stroke={i % 2 === 0 ? '#4DD5E5' : '#568DFF'}
-                  strokeWidth={i === 1 ? '2.6' : '1.8'}
+                  y2="48"
+                  stroke={i === 1 ? '#4DD5E5' : '#568DFF'}
+                  strokeWidth={i === 1 ? '2.5' : '1.7'}
                   strokeLinecap="round"
-                  filter="url(#glow-soft)"
+                  filter="url(#ia-glow)"
                   className={`signal-line ${i === 1 ? 'signal-line-delay-1' : i === 2 ? 'signal-line-delay-2' : ''}`}
                 />
               </g>
             ))}
 
-            {/* Five Isometric Translucent Architectural Glass Planes (render bottom-to-top for natural painter order) */}
-            {[...SYSTEM_LAYERS].reverse().map((layer, revIdx) => {
-              const isActive = layer.id === activeId;
-              const y = layer.baseY - (isActive ? 8 : 0);
+            {/* Five Interactive Isometric Glass Planes — Progressive Bottom-Up Activation */}
+            {[...LAYER_GEOMETRY].reverse().map((geo) => {
+              const meta = INTELLIGENCE_STRATA.find((s) => s.id === geo.id)!;
+              const isActive = geo.id === activeId;
+              const seqIdx = ACTIVATION_SEQUENCE.indexOf(geo.id);
+              const isUpstreamLit = seqIdx < activeSeqIdx;
+              const y = geo.baseY - (isActive ? 9 : isUpstreamLit ? 2 : 0);
               const depth = 11;
-              // Isometric diamond-trapezoid silhouette centered at x=312
+
               const topLeft = [108, y];
               const topRight = [516, y];
               const botRight = [560, y + 52];
@@ -339,67 +343,75 @@ export function HeroIntelligenceVisual() {
 
               return (
                 <g
-                  key={layer.id}
-                  onClick={() => setActiveId(layer.id)}
-                  onMouseEnter={() => setActiveId(layer.id)}
+                  key={geo.id}
+                  onClick={() => selectLayer(geo.id)}
+                  onMouseEnter={() => selectLayer(geo.id)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setActiveId(layer.id);
+                      selectLayer(geo.id);
+                    } else if (e.key === 'ArrowUp') {
+                      e.preventDefault();
+                      selectLayer(ACTIVATION_SEQUENCE[Math.min(4, seqIdx + 1)]);
+                    } else if (e.key === 'ArrowDown') {
+                      e.preventDefault();
+                      selectLayer(ACTIVATION_SEQUENCE[Math.max(0, seqIdx - 1)]);
                     }
                   }}
                   role="button"
                   tabIndex={0}
                   aria-pressed={isActive}
-                  aria-label={`Inspect layer ${layer.index}: ${layer.label}`}
+                  aria-label={`Stratum ${geo.id}: ${meta.fullName}`}
                   className="cursor-pointer focus:outline-none"
                   style={{
-                    transition: 'transform 340ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease',
-                    opacity: activeId === layer.id ? 1 : 0.84,
+                    transition: 'opacity 300ms ease',
+                    opacity: isActive ? 1 : isUpstreamLit ? 0.92 : 0.72,
                   }}
                 >
-                  {/* Contact drop shadow projected downward */}
+                  {/* Contact drop shadow */}
                   <polygon
                     points={`${botLeft[0] + 6},${botLeft[1] + 22} ${botRight[0] - 6},${botRight[1] + 22} ${topRight[0]},${topRight[1] + 24} ${topLeft[0]},${topLeft[1] + 24}`}
                     fill="#02050B"
-                    opacity={isActive ? 0.55 : 0.32}
+                    opacity={isActive ? 0.58 : 0.28}
                   />
 
-                  {/* Side Elevation Slab Thickness (3D extruded front edge) */}
+                  {/* Extruded slab thickness */}
                   <polygon
                     points={`${botLeft[0]},${botLeft[1]} ${botRight[0]},${botRight[1]} ${botRight[0]},${botRight[1] + depth} ${botLeft[0]},${botLeft[1] + depth}`}
-                    fill={isActive ? layer.accent : '#1A2D45'}
-                    fillOpacity={isActive ? 0.36 : 0.42}
-                    stroke={isActive ? layer.accent : '#9BAEC1'}
-                    strokeOpacity={isActive ? 0.72 : 0.2}
+                    fill={isActive ? geo.accent : isUpstreamLit ? '#264666' : '#16263A'}
+                    fillOpacity={isActive ? 0.42 : 0.36}
+                    stroke={isActive ? geo.accent : isUpstreamLit ? '#4DD5E5' : '#9BAEC1'}
+                    strokeOpacity={isActive ? 0.8 : isUpstreamLit ? 0.34 : 0.16}
                     strokeWidth="0.9"
                   />
 
-                  {/* Main Translucent Isometric Glass Top Surface */}
+                  {/* Main translucent glass plane */}
                   <polygon
                     points={`${topLeft[0]},${topLeft[1]} ${topRight[0]},${topRight[1]} ${botRight[0]},${botRight[1]} ${botLeft[0]},${botLeft[1]}`}
                     fill={
                       isActive
-                        ? layer.accent === '#4DD5E5'
-                          ? 'url(#slab-top-active-cyan)'
-                          : 'url(#slab-top-active-blue)'
-                        : 'url(#slab-top-idle)'
+                        ? geo.accent === '#4DD5E5'
+                          ? 'url(#ia-slab-active-cyan)'
+                          : 'url(#ia-slab-active-blue)'
+                        : isUpstreamLit
+                          ? 'url(#ia-slab-lit-below)'
+                          : 'url(#ia-slab-idle)'
                     }
-                    stroke={isActive ? layer.accent : '#9BAEC1'}
-                    strokeOpacity={isActive ? 0.95 : 0.3}
+                    stroke={isActive ? geo.accent : isUpstreamLit ? '#4DD5E5' : '#9BAEC1'}
+                    strokeOpacity={isActive ? 0.96 : isUpstreamLit ? 0.42 : 0.24}
                     strokeWidth={isActive ? 1.6 : 0.95}
-                    filter={isActive ? 'url(#glow-soft)' : undefined}
+                    filter={isActive ? 'url(#ia-glow)' : undefined}
                   />
 
-                  {/* Internal Architectural Matrix Grid Lines inside each glass plane */}
-                  <g opacity={isActive ? 0.28 : 0.12}>
-                    <line x1={188} y1={y} x2={166} y2={y + 52} stroke={layer.accent} strokeWidth="0.7" />
-                    <line x1={312} y1={y} x2={312} y2={y + 52} stroke={layer.accent} strokeWidth="0.7" />
-                    <line x1={436} y1={y} x2={458} y2={y + 52} stroke={layer.accent} strokeWidth="0.7" />
+                  {/* Inner architectural grid */}
+                  <g opacity={isActive ? 0.28 : isUpstreamLit ? 0.16 : 0.08}>
+                    <line x1={188} y1={y} x2={166} y2={y + 52} stroke={geo.accent} strokeWidth="0.7" />
+                    <line x1={312} y1={y} x2={312} y2={y + 52} stroke={geo.accent} strokeWidth="0.7" />
+                    <line x1={436} y1={y} x2={458} y2={y + 52} stroke={geo.accent} strokeWidth="0.7" />
                     <line x1={86} y1={y + 26} x2={538} y2={y + 26} stroke="#9BAEC1" strokeWidth="0.6" />
                   </g>
 
-                  {/* Luminous Chamfered Rim Sweep on Active Layer */}
+                  {/* Active rim sweep & drafting registration corners */}
                   {isActive && (
                     <>
                       <line
@@ -407,66 +419,65 @@ export function HeroIntelligenceVisual() {
                         y1={botLeft[1]}
                         x2={botRight[0] - 10}
                         y2={botRight[1]}
-                        stroke="url(#rim-glow)"
-                        strokeWidth="2.5"
+                        stroke="url(#ia-rim)"
+                        strokeWidth="2.4"
                       />
-                      {/* Active architectural corner reticles */}
                       <polyline
                         points={`${topLeft[0] - 6},${topLeft[1] + 10} ${topLeft[0] - 1},${topLeft[1] - 3} ${topLeft[0] + 18},${topLeft[1] - 3}`}
                         fill="none"
-                        stroke={layer.accent}
+                        stroke={geo.accent}
                         strokeWidth="1.5"
                       />
                       <polyline
                         points={`${topRight[0] + 6},${topRight[1] + 10} ${topRight[0] + 1},${topRight[1] - 3} ${topRight[0] - 18},${topRight[1] - 3}`}
                         fill="none"
-                        stroke={layer.accent}
+                        stroke={geo.accent}
                         strokeWidth="1.5"
                       />
                     </>
                   )}
 
-                  {/* Layer Number Badge */}
+                  {/* Stratum Index */}
                   <text
                     x="114"
                     y={y + 30}
-                    fill={isActive ? layer.accent : '#7C92A8'}
+                    fill={isActive ? geo.accent : isUpstreamLit ? '#4DD5E5' : '#7C92A8'}
                     fontSize="11.5"
                     fontFamily="JetBrains Mono, monospace"
                     fontWeight="500"
                     dominantBaseline="central"
                   >
-                    {layer.index}
+                    {geo.id}
                   </text>
 
-                  {/* Layer Primary Label */}
+                  {/* Stratum Name */}
                   <text
                     x="148"
                     y={y + 22}
-                    fill={isActive ? '#F1F4F7' : '#D5E0EB'}
+                    fill={isActive ? '#F1F4F7' : isUpstreamLit ? '#E0EAF3' : '#9BAEC1'}
                     fontSize="14.5"
                     fontFamily="Outfit, sans-serif"
                     fontWeight="600"
                     dominantBaseline="central"
                     letterSpacing="-0.01em"
                   >
-                    {layer.label}
+                    {meta.fullName}
                   </text>
 
-                  {/* Layer Concise Summary */}
+                  {/* Summary line */}
                   <text
                     x="148"
                     y={y + 39}
-                    fill={isActive ? '#B8D0E4' : '#7C92A8'}
-                    fontSize="10.2"
+                    fill={isActive ? '#BFD4E6' : '#7C92A8'}
+                    fontSize="10"
                     fontFamily="JetBrains Mono, monospace"
                     dominantBaseline="central"
                   >
-                    {layer.summary}
+                    {geo.summary}
                   </text>
 
-                  {/* Illuminated Micro-Nodes on Right Side of Plane */}
-                  {layer.nodes.map((node, ni) => {
+                  {/* Right-edge status nodes */}
+                  {geo.nodes.map((node, ni) => {
                     const nx = 448 + ni * 28;
                     const ny = y + 29;
                     return (
@@ -474,9 +485,8 @@ export function HeroIntelligenceVisual() {
                         <circle
                           cx={nx}
                           cy={ny}
-                          r={isActive ? 4.2 : 2.8}
-                          fill={isActive ? layer.accent : '#3D5675'}
-                          filter={isActive ? 'url(#glow-node)' : undefined}
+                          r={isActive ? 4.2 : isUpstreamLit ? 3.2 : 2.4}
+                          fill={isActive ? geo.accent : isUpstreamLit ? '#4DD5E5' : '#324B68'}
                           className={
                             isActive
                               ? `node-pulse ${ni === 1 ? 'node-pulse-delay-1' : ni === 2 ? 'node-pulse-delay-2' : ''}`
@@ -489,8 +499,8 @@ export function HeroIntelligenceVisual() {
                             cy={ny}
                             r="8"
                             fill="none"
-                            stroke={layer.accent}
-                            strokeOpacity="0.35"
+                            stroke={geo.accent}
+                            strokeOpacity="0.38"
                             strokeWidth="0.9"
                           />
                         )}
@@ -498,75 +508,77 @@ export function HeroIntelligenceVisual() {
                     );
                   })}
 
-                  {/* Vertical intersection anchor dot aligned to center pillar */}
+                  {/* Vertical anchor pin */}
                   <circle
                     cx="312"
                     cy={y + 52}
-                    r={isActive ? 3.5 : 2}
-                    fill={isActive ? '#F1F4F7' : '#4DD5E5'}
-                    fillOpacity={isActive ? 0.95 : 0.45}
-                    key={`anchor-${revIdx}`}
+                    r={isActive ? 3.4 : 2}
+                    fill={isActive ? '#F1F4F7' : isUpstreamLit ? '#4DD5E5' : '#324B68'}
+                    fillOpacity={isActive ? 0.95 : 0.65}
                   />
                 </g>
               );
             })}
 
-            {/* Base foundation luminous horizon line under Layer 01 */}
-            <line
-              x1="46"
-              y1="432"
-              x2="578"
-              y2="432"
-              stroke="url(#rim-glow)"
-              strokeWidth="1.6"
-              opacity="0.7"
-            />
+            {/* Base foundation line */}
+            <line x1="46" y1="432" x2="578" y2="432" stroke="url(#ia-rim)" strokeWidth="1.5" opacity="0.65" />
           </svg>
         </div>
       </div>
 
-      {/* Sleek Floating Interactive Console (Unboxed hairline + translucent depth) */}
+      {/* Interactive Layer Annotation Console with Play/Pause Activation Toggle */}
       <div
         aria-live="polite"
-        className="relative z-10 w-full max-w-[600px] mt-1 px-5 py-4 rounded-md bg-[#0A1322]/78 backdrop-blur-md border border-[#9BAEC1]/20 shadow-[0_18px_48px_-14px_rgba(0,0,0,0.8)]"
+        className="relative z-10 w-full max-w-[600px] mt-1 px-5 py-4 rounded-md bg-[#0A1322]/82 backdrop-blur-md border border-[#9BAEC1]/20 shadow-[0_18px_48px_-14px_rgba(0,0,0,0.8)]"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 mb-1.5">
           <div className="flex items-center gap-2.5">
             <span
               className="w-2 h-2 rounded-full"
               style={{
-                backgroundColor: activeLayer.accent,
-                boxShadow: `0 0 10px ${activeLayer.accent}`,
+                backgroundColor: activeGeo.accent,
+                boxShadow: `0 0 10px ${activeGeo.accent}`,
               }}
             />
-            <span
-              className="text-xs font-mono tracking-wide"
-              style={{ color: activeLayer.accent }}
-            >
-              Layer {activeLayer.index} · {activeLayer.shortLabel}
+            <span className="text-xs font-mono tracking-wide" style={{ color: activeGeo.accent }}>
+              Stratum {activeMeta.id} · {activeMeta.shortName}
             </span>
           </div>
 
-          <div className="flex items-center gap-1" role="group" aria-label="Switch system layer">
-            {[...SYSTEM_LAYERS].reverse().map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                onClick={() => setActiveId(l.id)}
-                aria-label={`Inspect layer ${l.index}: ${l.shortLabel}`}
-                className={`px-2 py-0.5 text-[10px] font-mono rounded-sm border transition-all cursor-pointer ${
-                  l.id === activeId
-                    ? 'bg-[#172B45] border-[#4DD5E5]/60 text-[#F1F4F7]'
-                    : 'bg-transparent border-transparent text-[#7C92A8] hover:text-[#F1F4F7] hover:border-[#9BAEC1]/25'
-                }`}
-              >
-                {l.index}
-              </button>
-            ))}
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1" role="group" aria-label="Select architecture stratum">
+              {ACTIVATION_SEQUENCE.map((sid) => {
+                const selected = sid === activeId;
+                return (
+                  <button
+                    key={sid}
+                    type="button"
+                    onClick={() => selectLayer(sid)}
+                    aria-label={`Inspect stratum ${sid}`}
+                    className={`px-2 py-0.5 text-[10px] font-mono rounded-sm border transition-all cursor-pointer ${
+                      selected
+                        ? 'bg-[#172B45] border-[#4DD5E5]/65 text-[#F1F4F7]'
+                        : 'bg-transparent border-transparent text-[#7C92A8] hover:text-[#F1F4F7] hover:border-[#9BAEC1]/25'
+                    }`}
+                  >
+                    {sid}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setAutoPlay((v) => !v)}
+              aria-label={autoPlay ? 'Pause automatic layer walkthrough' : 'Play automatic layer walkthrough'}
+              className="p-1.5 rounded-sm border border-[#9BAEC1]/20 text-[#9BAEC1] hover:text-[#4DD5E5] hover:border-[#4DD5E5]/50 transition-colors cursor-pointer"
+            >
+              {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+            </button>
           </div>
         </div>
         <p className="text-xs sm:text-[13px] text-[#CBD7E3] leading-relaxed">
-          {activeLayer.detail}
+          {activeGeo.detail}
         </p>
       </div>
     </div>

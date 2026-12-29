@@ -8,6 +8,7 @@ import {
   EvaluationOpsDiagram,
 } from '../components/diagrams/ArchitectureDiagrams.tsx';
 import { Breadcrumbs, CtaBand, PageHeroBackdrop } from '../components/PagePrimitives.tsx';
+import { PracticeSignatureMark } from '../components/architecture/IntelligenceArchitectureMotif.tsx';
 
 type DiagramTab = 'rag' | 'agents' | 'eval';
 
@@ -79,6 +80,10 @@ export function EngineeringPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
+          </div>
+
+          <div className="mt-12 max-w-4xl">
+            <PracticeSignatureMark dialect="engineering" />
           </div>
         </div>
       </section>

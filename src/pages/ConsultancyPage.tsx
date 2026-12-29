@@ -4,6 +4,7 @@ import { Link } from '../router.tsx';
 import { AI_CONSULTANCY } from '../content/practices.ts';
 import { ConsultancyToEngineeringDiagram } from '../components/diagrams/ArchitectureDiagrams.tsx';
 import { Breadcrumbs, CtaBand, PageHeroBackdrop } from '../components/PagePrimitives.tsx';
+import { PracticeSignatureMark } from '../components/architecture/IntelligenceArchitectureMotif.tsx';
 
 export function ConsultancyPage() {
   const p = AI_CONSULTANCY;
@@ -42,6 +43,10 @@ export function ConsultancyPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
+          </div>
+
+          <div className="mt-12 max-w-4xl">
+            <PracticeSignatureMark dialect="consultancy" />
           </div>
         </div>
       </section>

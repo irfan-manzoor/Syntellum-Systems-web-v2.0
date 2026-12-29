@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../router.tsx';
+import {
+  BlueprintCornerFrame,
+  StratumLocator,
+  type StratumId,
+} from '../architecture/IntelligenceArchitectureMotif.tsx';
 
 type PracticeKey = 'consultancy' | 'engineering';
 
@@ -14,6 +19,7 @@ interface CapabilityItem {
   href: string;
   linkLabel: string;
   keyControls: string[];
+  activeStrata: StratumId[];
   diagram: React.ReactNode;
 }
 
@@ -351,6 +357,7 @@ const CAPABILITIES: CapabilityItem[] = [
     href: '/ai-consultancy',
     linkLabel: 'Explore AI Consultancy',
     keyControls: ['Business-value scoring', 'Readiness baselines', 'Build vs buy vs defer'],
+    activeStrata: ['01', '05'],
     diagram: <OpportunityMatrixSvg />,
   },
   {
@@ -364,6 +371,7 @@ const CAPABILITIES: CapabilityItem[] = [
     href: '/ai-consultancy',
     linkLabel: 'Explore AI Consultancy',
     keyControls: ['Solution blueprints', 'Security & PII policy', 'Human oversight gates'],
+    activeStrata: ['03', '05'],
     diagram: <GovernanceBlueprintSvg />,
   },
   {
@@ -377,6 +385,7 @@ const CAPABILITIES: CapabilityItem[] = [
     href: '/ai-engineering',
     linkLabel: 'Explore AI Engineering',
     keyControls: ['Hybrid vector + BM25', 'ACL pre-filtering', 'Source citation checks'],
+    activeStrata: ['01', '02', '04'],
     diagram: <RagFlowSvg />,
   },
   {
@@ -390,6 +399,7 @@ const CAPABILITIES: CapabilityItem[] = [
     href: '/ai-engineering',
     linkLabel: 'Explore AI Engineering',
     keyControls: ['Tool allowlists', 'Human approval queues', 'Immutable audit logs'],
+    activeStrata: ['02', '03', '04'],
     diagram: <AgentWorkflowSvg />,
   },
   {
@@ -403,6 +413,7 @@ const CAPABILITIES: CapabilityItem[] = [
     href: '/ai-engineering',
     linkLabel: 'Explore AI Engineering',
     keyControls: ['Private VPC boundary', 'Schema validation', 'ERP & CRM connectors'],
+    activeStrata: ['01', '03'],
     diagram: <DataPipelinesSvg />,
   },
   {
@@ -416,6 +427,7 @@ const CAPABILITIES: CapabilityItem[] = [
     href: '/ai-engineering',
     linkLabel: 'Explore AI Engineering',
     keyControls: ['Golden benchmark CI', 'Canary rollout gates', 'Latency & cost telemetry'],
+    activeStrata: ['02', '03', '05'],
     diagram: <EvaluationOpsSvg />,
   },
 ];
@@ -515,15 +527,19 @@ export function CapabilityArchitectureMap() {
         id={`cap-panel-${current.id}`}
         aria-labelledby={`cap-tab-${current.id}`}
         key={current.id}
-        className="lg:col-span-8 arch-frame rounded-lg overflow-hidden flex flex-col justify-between panel-reveal"
+        className={`relative lg:col-span-8 arch-frame rounded-lg overflow-hidden flex flex-col justify-between panel-reveal ${
+          current.practice === 'consultancy' ? 'border-[#568DFF]/38' : 'border-[#4DD5E5]/34'
+        }`}
       >
+        {current.practice === 'consultancy' && <BlueprintCornerFrame color="#568DFF" />}
+
         <div className="p-6 sm:p-8 pb-5 space-y-3 border-b border-[#9BAEC1]/12">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span
               className="text-xs font-mono tracking-wider"
               style={{ color: current.practice === 'consultancy' ? '#568DFF' : '#4DD5E5' }}
             >
-              {current.code} · {current.practice === 'consultancy' ? 'Consultancy Framework' : 'Engineering Architecture'}
+              {current.code} · {current.practice === 'consultancy' ? 'Consultancy Blueprint' : 'Engineering System'}
             </span>
             <Link
               href={current.href}
@@ -546,8 +562,8 @@ export function CapabilityArchitectureMap() {
           {current.diagram}
         </div>
 
-        {/* Bottom Architectural Controls Strip */}
-        <div className="px-6 py-4 border-t border-[#9BAEC1]/12 bg-[#0B1525]/85 flex flex-wrap items-center justify-between gap-3">
+        {/* Bottom Architectural Controls & Active Strata Strip */}
+        <div className="px-6 py-4 border-t border-[#9BAEC1]/12 bg-[#0B1525]/85 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
             {current.keyControls.map((ctrl) => (
               <span key={ctrl} className="inline-flex items-center gap-2 text-xs font-mono text-[#CBD7E3]">
@@ -559,6 +575,12 @@ export function CapabilityArchitectureMap() {
               </span>
             ))}
           </div>
+
+          <StratumLocator
+            active={current.activeStrata}
+            dialect={current.practice === 'consultancy' ? 'blue' : 'cyan'}
+            label="Strata"
+          />
         </div>
       </div>
     </div>

@@ -12,6 +12,11 @@ import {
   EngineeringPipelinePreview,
 } from '../components/home/PracticeMiniVisuals.tsx';
 import { RevealOnScroll } from '../components/home/RevealOnScroll.tsx';
+import {
+  BlueprintCornerFrame,
+  StratumBridge,
+  StratumLocator,
+} from '../components/architecture/IntelligenceArchitectureMotif.tsx';
 
 const BUSINESS_CHALLENGES = [
   {
@@ -154,7 +159,7 @@ export function HomePage() {
                 <span>Specialised AI Consultancy &amp; Engineering</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-semibold tracking-[-0.032em] leading-[1.04] text-[#F1F4F7]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-semibold tracking-[-0.036em] leading-[1.02] text-[#F1F4F7]">
                 Turn AI ambition into systems that work.
               </h1>
 
@@ -198,7 +203,8 @@ export function HomePage() {
       </section>
 
       {/* Section 2 — The Business Challenge (Atmospheric Split Contrast Stage) */}
-      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322] section-horizon-divider">
+      <StratumBridge chapter="01" title="The Business Challenge" accent="cyan" />
+      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/5_f4140c3b.jpg"
@@ -252,9 +258,10 @@ export function HomePage() {
       </section>
 
       {/* Section 3 — Two Integrated Practices (Full-Width Architectural Dual Monoliths) */}
+      <StratumBridge chapter="02" title="Two Integrated Practices" accent="blue" />
       <section
         id="two-practices"
-        className="relative py-24 lg:py-32 bg-[#060B14] scroll-mt-16 section-horizon-divider overflow-hidden"
+        className="relative py-24 lg:py-32 bg-[#060B14] scroll-mt-16 overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-6 space-y-14">
           <RevealOnScroll className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
@@ -270,10 +277,11 @@ export function HomePage() {
           </RevealOnScroll>
 
           <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            {/* Practice 01 — AI Consultancy Monolith */}
+            {/* Practice 01 — AI Consultancy Monolith (Orthographic Blueprint Dialect) */}
             <RevealOnScroll className="lg:col-span-6">
-              <div className="group relative h-full rounded-xl overflow-hidden border border-[#568DFF]/38 bg-[#0C1628] flex flex-col justify-between shadow-[0_30px_80px_-28px_rgba(0,0,0,0.85)]">
-                {/* Full-height subtle background architecture */}
+              <div className="group relative h-full rounded-sm overflow-hidden border border-[#568DFF]/42 bg-[#0C1628] flex flex-col justify-between shadow-[0_30px_80px_-28px_rgba(0,0,0,0.85)]">
+                <BlueprintCornerFrame color="#568DFF" className="z-20" />
+                {/* Full-height subtle background architecture + crisp drafting grid */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
                   <img
                     src="/assets/aistudio/10_dab313ab.jpg"
@@ -281,28 +289,32 @@ export function HomePage() {
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-top opacity-48 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    className="w-full h-full object-cover object-top opacity-46 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#0C1628]/42 via-[#0C1628]/86 to-[#091222]" />
+                  <div className="absolute inset-0 arch-grid-bg opacity-55" />
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#0C1628]/46 via-[#0C1628]/88 to-[#091222]" />
                 </div>
 
-                {/* Top glowing accent rim */}
+                {/* Top orthographic accent datum */}
                 <div
                   aria-hidden="true"
-                  className="relative z-10 h-[2px] w-full bg-gradient-to-r from-transparent via-[#568DFF] to-transparent"
+                  className="relative z-10 h-[2px] w-full bg-gradient-to-r from-[#568DFF]/20 via-[#568DFF] to-[#568DFF]/20"
                 />
 
                 <div className="relative z-10 p-8 sm:p-10 space-y-6 flex-1">
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-2">
-                      <p className="text-xs font-mono text-[#568DFF] tracking-wider">Practice 01</p>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <p className="text-xs font-mono text-[#568DFF] tracking-wider">Practice 01 · Advisory Dialect</p>
+                      </div>
                       <h3 className="text-3xl sm:text-4xl font-semibold text-[#F1F4F7] tracking-tight">
                         AI Consultancy
                       </h3>
+                      <StratumLocator active={['03', '05']} dialect="blue" label="Strata" />
                     </div>
                     <span
                       aria-hidden="true"
-                      className="text-5xl sm:text-6xl font-display font-bold leading-none text-[#568DFF]/20 select-none"
+                      className="text-5xl sm:text-6xl font-display font-bold leading-none text-[#568DFF]/22 select-none"
                     >
                       01
                     </span>
@@ -370,14 +382,15 @@ export function HomePage() {
                 <div className="relative z-10 p-8 sm:p-10 space-y-6 flex-1">
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-2">
-                      <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Practice 02</p>
+                      <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Practice 02 · Execution Dialect</p>
                       <h3 className="text-3xl sm:text-4xl font-semibold text-[#F1F4F7] tracking-tight">
                         AI Engineering
                       </h3>
+                      <StratumLocator active={['01', '02', '03', '04']} dialect="cyan" label="Strata" />
                     </div>
                     <span
                       aria-hidden="true"
-                      className="text-5xl sm:text-6xl font-display font-bold leading-none text-[#4DD5E5]/20 select-none"
+                      className="text-5xl sm:text-6xl font-display font-bold leading-none text-[#4DD5E5]/22 select-none"
                     >
                       02
                     </span>
@@ -418,7 +431,8 @@ export function HomePage() {
       </section>
 
       {/* Section 4 — Interactive Technical Capabilities Blueprint Suite */}
-      <section className="relative py-24 lg:py-32 bg-[#091220] section-horizon-divider overflow-hidden">
+      <StratumBridge chapter="03" title="System Blueprints" accent="cyan" />
+      <section className="relative py-24 lg:py-32 bg-[#091220] overflow-hidden">
         {/* Subtle volumetric background halo behind interactive diagrams */}
         <div
           aria-hidden="true"
@@ -462,7 +476,8 @@ export function HomePage() {
       </section>
 
       {/* Section 5 — Illustrative Applications (Alternating Cinematic Split Showcases) */}
-      <section className="relative py-24 lg:py-32 bg-[#060B14] section-horizon-divider overflow-hidden">
+      <StratumBridge chapter="04" title="Applied Patterns" accent="blue" />
+      <section className="relative py-24 lg:py-32 bg-[#060B14] overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 space-y-20">
           <RevealOnScroll className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl space-y-3">
@@ -500,6 +515,7 @@ export function HomePage() {
                 <h3 className="text-2xl sm:text-3xl font-semibold text-[#F1F4F7] tracking-tight">
                   Enterprise knowledge discovery
                 </h3>
+                <StratumLocator active={['01', '02', '04']} dialect="cyan" label="Activates" />
                 <p className="text-sm sm:text-base text-[#A9BCCD] leading-relaxed">
                   Permission-aware retrieval across policies, technical manuals, contracts, and internal documentation—returning verifiable answers linked directly to approved source passages.
                 </p>
@@ -522,6 +538,7 @@ export function HomePage() {
                 <h3 className="text-2xl sm:text-3xl font-semibold text-[#F1F4F7] tracking-tight">
                   Intelligent document processing
                 </h3>
+                <StratumLocator active={['01', '02', '03', '04']} dialect="blue" label="Activates" />
                 <p className="text-sm sm:text-base text-[#A9BCCD] leading-relaxed">
                   Structured extraction and cross-checking of complex RFQs, commercial invoices, shipping manifests, and disclosures, routing uncertain items directly to human review.
                 </p>
@@ -568,7 +585,8 @@ export function HomePage() {
       </section>
 
       {/* Section 6 — Industries (Immersive Glass Atrium Dossier) */}
-      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322] section-horizon-divider">
+      <StratumBridge chapter="05" title="Operating Sectors" accent="cyan" />
+      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/8_9f6a1374.jpg"
@@ -601,7 +619,8 @@ export function HomePage() {
       </section>
 
       {/* Section 7 — Our Approach (Vanishing-Point Corridor Stage) */}
-      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#060B14] section-horizon-divider">
+      <StratumBridge chapter="06" title="Delivery Lifecycle" accent="blue" />
+      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#060B14]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/11_159ea59b.jpg"
@@ -633,7 +652,8 @@ export function HomePage() {
       </section>
 
       {/* Section 8 — Why Syntellum (Illuminated Pavilion Manifesto) */}
-      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322] section-horizon-divider">
+      <StratumBridge chapter="07" title="Engineering Standards" accent="cyan" />
+      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/1_84a0699e.jpg"
@@ -688,7 +708,8 @@ export function HomePage() {
       </section>
 
       {/* Section 9 — Cinematic Horizon Closing CTA */}
-      <section className="relative overflow-hidden bg-[#060B14] py-28 lg:py-36 section-horizon-divider">
+      <StratumBridge chapter="08" title="Next Decision" accent="cyan" />
+      <section className="relative overflow-hidden bg-[#060B14] py-28 lg:py-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/6_5b22c27c.jpg"

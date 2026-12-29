@@ -2,6 +2,14 @@ import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../router.tsx';
 import { INDUSTRY_DOMAINS } from '../../content/industries.ts';
+import { StratumLocator, type StratumId } from '../architecture/IntelligenceArchitectureMotif.tsx';
+
+const DOMAIN_STRATA: Record<string, StratumId[]> = {
+  'financial-services': ['01', '02', '03', '05'],
+  manufacturing: ['01', '02', '04'],
+  'logistics-supply-chain': ['01', '03', '04'],
+  'software-technology': ['02', '03', '04', '05'],
+};
 
 export function IndustriesShowcase() {
   const [activeId, setActiveId] = useState(INDUSTRY_DOMAINS[0].id);
@@ -71,15 +79,24 @@ export function IndustriesShowcase() {
 
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 space-y-5">
-            <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">
-              Target Application Domain · {current.number}
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">
+                Target Application Domain · {current.number}
+              </p>
+            </div>
             <h3 className="text-2xl sm:text-4xl font-semibold text-[#F1F4F7] tracking-tight leading-[1.12]">
               {current.name}
             </h3>
             <p className="text-sm sm:text-base text-[#CBD7E3]/90 leading-relaxed">
               {current.headline}
             </p>
+            <div className="pt-1">
+              <StratumLocator
+                active={DOMAIN_STRATA[current.id] || ['01', '02', '03']}
+                dialect="mixed"
+                label="Primary strata"
+              />
+            </div>
 
             {/* Typical architectural focus chips */}
             <div className="pt-2 flex flex-wrap gap-2">
