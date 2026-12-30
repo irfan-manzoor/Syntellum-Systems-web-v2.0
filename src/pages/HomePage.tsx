@@ -17,6 +17,7 @@ import {
   StratumBridge,
   StratumLocator,
 } from '../components/architecture/IntelligenceArchitectureMotif.tsx';
+import { IntelligenceArchitectureExplorer } from '../components/architecture/IntelligenceArchitectureExplorer.tsx';
 
 const BUSINESS_CHALLENGES = [
   {
@@ -204,7 +205,7 @@ export function HomePage() {
 
       {/* Section 2 — The Business Challenge (Atmospheric Split Contrast Stage) */}
       <StratumBridge chapter="01" title="The Business Challenge" accent="cyan" />
-      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322]">
+      <section className="relative overflow-x-clip py-24 lg:py-32 bg-[#0A1322]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/5_f4140c3b.jpg"
@@ -220,19 +221,21 @@ export function HomePage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <RevealOnScroll className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-              <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">The business challenge</p>
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.09] text-[#F1F4F7]">
-                Experimentation is easy. Production reliability is the hard part.
-              </h2>
-              <p className="text-base text-[#B6C7D8] leading-relaxed">
-                Most organisations do not struggle to access AI models. They struggle to bridge the gap between compelling prototypes and dependable systems that integrate cleanly, stay secure, and earn trust in daily operations.
-              </p>
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <RevealOnScroll className="space-y-6">
+                <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">The business challenge</p>
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.09] text-[#F1F4F7]">
+                  Experimentation is easy. Production reliability is the hard part.
+                </h2>
+                <p className="text-base text-[#B6C7D8] leading-relaxed">
+                  Most organisations do not struggle to access AI models. They struggle to bridge the gap between compelling prototypes and dependable systems that integrate cleanly, stay secure, and earn trust in daily operations.
+                </p>
 
-              <div className="pt-2">
-                <PocToProductionVisual />
-              </div>
-            </RevealOnScroll>
+                <div className="pt-2">
+                  <PocToProductionVisual />
+                </div>
+              </RevealOnScroll>
+            </div>
 
             <div className="lg:col-span-7 divide-y divide-[#9BAEC1]/16 border-y border-[#9BAEC1]/16 bg-[#070E1A]/45 backdrop-blur-sm rounded-md px-5 sm:px-8">
               {BUSINESS_CHALLENGES.map((item, idx) => (
@@ -257,8 +260,12 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Signature Experience — The Intelligence Architecture (Progressive-Interactive 5 States) */}
+      <StratumBridge chapter="02" title="The Intelligence Architecture" accent="cyan" />
+      <IntelligenceArchitectureExplorer variant="full" />
+
       {/* Section 3 — Two Integrated Practices (Full-Width Architectural Dual Monoliths) */}
-      <StratumBridge chapter="02" title="Two Integrated Practices" accent="blue" />
+      <StratumBridge chapter="03" title="Two Integrated Practices" accent="blue" />
       <section
         id="two-practices"
         className="relative py-24 lg:py-32 bg-[#060B14] scroll-mt-16 overflow-hidden"
@@ -431,7 +438,7 @@ export function HomePage() {
       </section>
 
       {/* Section 4 — Interactive Technical Capabilities Blueprint Suite */}
-      <StratumBridge chapter="03" title="System Blueprints" accent="cyan" />
+      <StratumBridge chapter="04" title="System Blueprints" accent="cyan" />
       <section className="relative py-24 lg:py-32 bg-[#091220] overflow-hidden">
         {/* Subtle volumetric background halo behind interactive diagrams */}
         <div
@@ -476,7 +483,7 @@ export function HomePage() {
       </section>
 
       {/* Section 5 — Illustrative Applications (Alternating Cinematic Split Showcases) */}
-      <StratumBridge chapter="04" title="Applied Patterns" accent="blue" />
+      <StratumBridge chapter="05" title="Applied Patterns" accent="blue" />
       <section className="relative py-24 lg:py-32 bg-[#060B14] overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 space-y-20">
           <RevealOnScroll className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -585,7 +592,7 @@ export function HomePage() {
       </section>
 
       {/* Section 6 — Industries (Immersive Glass Atrium Dossier) */}
-      <StratumBridge chapter="05" title="Operating Sectors" accent="cyan" />
+      <StratumBridge chapter="06" title="Operating Sectors" accent="cyan" />
       <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
@@ -619,7 +626,7 @@ export function HomePage() {
       </section>
 
       {/* Section 7 — Our Approach (Vanishing-Point Corridor Stage) */}
-      <StratumBridge chapter="06" title="Delivery Lifecycle" accent="blue" />
+      <StratumBridge chapter="07" title="Delivery Lifecycle" accent="blue" />
       <section className="relative overflow-hidden py-24 lg:py-32 bg-[#060B14]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
@@ -652,8 +659,8 @@ export function HomePage() {
       </section>
 
       {/* Section 8 — Why Syntellum (Illuminated Pavilion Manifesto) */}
-      <StratumBridge chapter="07" title="Engineering Standards" accent="cyan" />
-      <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322]">
+      <StratumBridge chapter="08" title="Engineering Standards" accent="cyan" />
+      <section className="relative overflow-x-clip py-24 lg:py-32 bg-[#0A1322]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
             src="/assets/aistudio/1_84a0699e.jpg"
@@ -669,24 +676,26 @@ export function HomePage() {
 
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <RevealOnScroll className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-              <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Why Syntellum</p>
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.09] text-[#F1F4F7]">
-                Working principles designed for long-term credibility.
-              </h2>
-              <p className="text-base text-[#B8C9DA] leading-relaxed">
-                Serious AI engineering relies on candor, clear boundaries, and systems built to endure real operational scrutiny—not hype cycles or brittle demonstrations.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#4DD5E5] hover:text-[#7DE2EE] transition-colors"
-                >
-                  <span>About Syntellum Systems</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </RevealOnScroll>
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <RevealOnScroll className="space-y-6">
+                <p className="text-xs font-mono text-[#4DD5E5] tracking-wider">Why Syntellum</p>
+                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight leading-[1.09] text-[#F1F4F7]">
+                  Working principles designed for long-term credibility.
+                </h2>
+                <p className="text-base text-[#B8C9DA] leading-relaxed">
+                  Serious AI engineering relies on candor, clear boundaries, and systems built to endure real operational scrutiny—not hype cycles or brittle demonstrations.
+                </p>
+                <div className="pt-2">
+                  <Link
+                    href="/about"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#4DD5E5] hover:text-[#7DE2EE] transition-colors"
+                  >
+                    <span>About Syntellum Systems</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </RevealOnScroll>
+            </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8">
               {WORKING_PRINCIPLES.map((principle, idx) => (
@@ -708,7 +717,7 @@ export function HomePage() {
       </section>
 
       {/* Section 9 — Cinematic Horizon Closing CTA */}
-      <StratumBridge chapter="08" title="Next Decision" accent="cyan" />
+      <StratumBridge chapter="09" title="Next Decision" accent="cyan" />
       <section className="relative overflow-hidden bg-[#060B14] py-28 lg:py-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img

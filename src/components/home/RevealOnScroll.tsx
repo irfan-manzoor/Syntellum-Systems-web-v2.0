@@ -8,7 +8,7 @@ interface RevealOnScrollProps {
 
 /**
  * Lightweight, SSR-safe IntersectionObserver wrapper for choreographed section entrances.
- * Renders visibly during SSR and under prefers-reduced-motion so content is never trapped invisible.
+ * Renders identically on server and client initial hydration (never mismatched or trapped invisible).
  */
 export function RevealOnScroll({
   children,
@@ -16,31 +16,38 @@ export function RevealOnScroll({
   delayMs = 0,
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(typeof window === 'undefined');
+  const [state, setState] = useState<'visible' | 'hidden'>('visible');
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
     if (
-      typeof window === 'undefined' ||
       !('IntersectionObserver' in window) ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      setVisible(true);
       return;
     }
 
+    // Only arm entrance concealment for elements strictly below the current viewport
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.96) {
+      return;
+    }
+
+    setState('hidden');
+
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+            setState('visible');
             observer.disconnect();
+            break;
           }
-        });
+        }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.01, rootMargin: '0px 0px -16px 0px' },
     );
 
     observer.observe(el);
@@ -50,8 +57,8 @@ export function RevealOnScroll({
   return (
     <div
       ref={ref}
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`reveal-base ${visible ? 'reveal-visible' : ''} ${className}`}
+      style={delayMs > 0 && state === 'visible' ? { transitionDelay: `${delayMs}ms` } : undefined}
+      className={`reveal-base ${state === 'hidden' ? 'reveal-hidden' : 'reveal-visible'} ${className}`}
     >
       {children}
     </div>

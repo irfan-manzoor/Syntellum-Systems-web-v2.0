@@ -23,10 +23,10 @@ const LAYER_GEOMETRY: LayerGeometry[] = [
   },
   {
     id: '04',
-    summary: 'Copilots · Document triage · Exception queues',
+    summary: 'APIs · ERP & CRM · External services',
     detail:
-      'Intelligence embeds directly inside daily operational tools so specialist teams verify evidence, resolve edge cases, and keep systems synchronised.',
-    nodes: ['Copilots', 'Triage', 'APIs'],
+      'Intelligent capabilities connect cleanly into existing enterprise applications, identity boundaries, and external services without fragile sidecar tools.',
+    nodes: ['APIs', 'ERP/CRM', 'Apps'],
     accent: '#4DD5E5',
     baseY: 132,
   },
@@ -66,7 +66,7 @@ export function HeroIntelligenceVisual() {
   const [activeId, setActiveId] = useState<StratumId>('02');
   const [autoPlay, setAutoPlay] = useState(true);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const tiltRef = useRef<HTMLDivElement>(null);
   const targetRef = useRef({ rx: 0, ry: 0 });
   const currentRef = useRef({ rx: 0, ry: 0 });
 
@@ -77,10 +77,7 @@ export function HeroIntelligenceVisual() {
   // Progressive bottom-up activation cycle (paused on user interaction or reduced motion)
   useEffect(() => {
     if (!autoPlay) return;
-    if (
-      typeof window === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
 
@@ -94,10 +91,9 @@ export function HeroIntelligenceVisual() {
     return () => window.clearInterval(timer);
   }, [autoPlay]);
 
-  // Smooth lerped pointer parallax on desktop (disabled on touch and reduced motion)
+  // Smooth lerped pointer parallax via direct DOM transform (zero React re-renders, sleeps when idle)
   useEffect(() => {
     if (
-      typeof window === 'undefined' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
       window.matchMedia('(pointer: coarse)').matches
     ) {
@@ -105,37 +101,61 @@ export function HeroIntelligenceVisual() {
     }
 
     let rafId = 0;
+
+    const tick = () => {
+      const curr = currentRef.current;
+      const targ = targetRef.current;
+      const dx = targ.rx - curr.rx;
+      const dy = targ.ry - curr.ry;
+      curr.rx += dx * 0.1;
+      curr.ry += dy * 0.1;
+
+      if (tiltRef.current) {
+        tiltRef.current.style.transform = `rotateX(${curr.rx.toFixed(2)}deg) rotateY(${curr.ry.toFixed(2)}deg)`;
+      }
+
+      if (Math.abs(dx) > 0.015 || Math.abs(dy) > 0.015) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        curr.rx = targ.rx;
+        curr.ry = targ.ry;
+        if (tiltRef.current) {
+          tiltRef.current.style.transform = `rotateX(${curr.rx.toFixed(2)}deg) rotateY(${curr.ry.toFixed(2)}deg)`;
+        }
+        rafId = 0;
+      }
+    };
+
+    const scheduleTick = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
     const handleMove = (e: MouseEvent) => {
       const el = stageRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
       const nx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
       const ny = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
       targetRef.current = {
         rx: Math.max(-1, Math.min(1, -ny)) * 4.2,
         ry: Math.max(-1, Math.min(1, nx)) * 6,
       };
+      scheduleTick();
     };
 
     const handleLeave = () => {
       targetRef.current = { rx: 0, ry: 0 };
-    };
-
-    const tick = () => {
-      const curr = currentRef.current;
-      const targ = targetRef.current;
-      curr.rx += (targ.rx - curr.rx) * 0.08;
-      curr.ry += (targ.ry - curr.ry) * 0.08;
-      setTilt({ rx: curr.rx, ry: curr.ry });
-      rafId = requestAnimationFrame(tick);
+      scheduleTick();
     };
 
     window.addEventListener('mousemove', handleMove, { passive: true });
     document.addEventListener('mouseleave', handleLeave);
-    rafId = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', handleMove);
       document.removeEventListener('mouseleave', handleLeave);
     };
@@ -172,16 +192,17 @@ export function HeroIntelligenceVisual() {
         style={{ perspective: '1280px' }}
       >
         <div
+          ref={tiltRef}
           className="relative will-change-transform"
           style={{
-            transform: `rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`,
+            transform: 'rotateX(0deg) rotateY(0deg)',
             transformStyle: 'preserve-3d',
           }}
         >
           <svg
             viewBox="0 0 640 468"
             className="w-full h-auto block select-none overflow-visible"
-            role="img"
+            role="group"
             aria-labelledby="hero-arch-title hero-arch-desc"
           >
             <title id="hero-arch-title">The Intelligence Architecture — Five-Layer System Stack</title>
@@ -345,7 +366,6 @@ export function HeroIntelligenceVisual() {
                 <g
                   key={geo.id}
                   onClick={() => selectLayer(geo.id)}
-                  onMouseEnter={() => selectLayer(geo.id)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
@@ -469,7 +489,7 @@ export function HeroIntelligenceVisual() {
                     x="148"
                     y={y + 39}
                     fill={isActive ? '#BFD4E6' : '#7C92A8'}
-                    fontSize="10"
+                    fontSize="9.2"
                     fontFamily="JetBrains Mono, monospace"
                     dominantBaseline="central"
                   >
@@ -478,7 +498,7 @@ export function HeroIntelligenceVisual() {
 
                   {/* Right-edge status nodes */}
                   {geo.nodes.map((node, ni) => {
-                    const nx = 448 + ni * 28;
+                    const nx = 462 + ni * 26;
                     const ny = y + 29;
                     return (
                       <g key={node}>
