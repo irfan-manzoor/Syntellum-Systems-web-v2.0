@@ -7,7 +7,7 @@ export function ContactPage() {
   return (
     <div className="bg-[#080E18] text-[#F1F4F7]">
       <section className="relative overflow-hidden pt-28 pb-14 lg:pt-36 lg:pb-16 border-b border-[#9BAEC1]/12 arch-grid-bg">
-        <PageHeroBackdrop src="/assets/aistudio/6_5b22c27c.jpg" objectPosition="object-center" opacityClass="opacity-45" />
+        <PageHeroBackdrop src="/assets/images/closing-horizon.webp" objectPosition="object-center" opacityClass="opacity-45" />
         <div className="relative max-w-7xl mx-auto px-6">
           <Breadcrumbs
             items={[

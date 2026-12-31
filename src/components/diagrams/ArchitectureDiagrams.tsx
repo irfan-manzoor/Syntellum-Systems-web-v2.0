@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 /**
  * Architectural inline SVG technical diagrams.
@@ -7,24 +7,30 @@ import React from 'react';
  */
 
 export function EnterpriseArchitectureDiagram() {
+  const uid = useId().replace(/:/g, '');
+  const titleId = `ent-arch-title-${uid}`;
+  const descId = `ent-arch-desc-${uid}`;
+  const arrowCyan = `arrow-cyan-${uid}`;
+  const arrowMuted = `arrow-muted-${uid}`;
+
   return (
     <figure className="w-full bg-[#101B2A] border border-[#9BAEC1]/16 rounded-md p-5 sm:p-8">
       <svg
         viewBox="0 0 820 380"
         className="w-full h-auto block"
         role="img"
-        aria-labelledby="ent-arch-title ent-arch-desc"
+        aria-labelledby={`${titleId} ${descId}`}
       >
-        <title id="ent-arch-title">Enterprise AI Reference Architecture</title>
-        <desc id="ent-arch-desc">
+        <title id={titleId}>Enterprise AI Reference Architecture</title>
+        <desc id={descId}>
           Layered architecture showing enterprise data sources entering governed ingestion and security boundaries, feeding retrieval, language model, and workflow orchestration services, validated through evaluation and human oversight before reaching business operations.
         </desc>
 
         <defs>
-          <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <marker id={arrowCyan} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#4DD5E5" />
           </marker>
-          <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <marker id={arrowMuted} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#6F869E" />
           </marker>
         </defs>
@@ -55,7 +61,7 @@ export function EnterpriseArchitectureDiagram() {
             <text x="14" y="29" fill="#F1F4F7" fontSize="11.5" fontFamily="Plus Jakarta Sans, sans-serif" fontWeight="500">
               {label}
             </text>
-            <line x1="144" y1="25" x2="190" y2="25" stroke="#6F869E" strokeWidth="1.2" markerEnd="url(#arrow-muted)" />
+            <line x1="144" y1="25" x2="190" y2="25" stroke="#6F869E" strokeWidth="1.2" markerEnd={`url(#${arrowMuted})`} />
           </g>
         ))}
 
@@ -92,9 +98,9 @@ export function EnterpriseArchitectureDiagram() {
         </g>
 
         {/* Internal connectors Col 2 -> Col 3 */}
-        <line x1="392" y1="125" x2="424" y2="125" stroke="#4DD5E5" strokeWidth="1.2" markerEnd="url(#arrow-cyan)" />
-        <line x1="392" y1="207" x2="424" y2="207" stroke="#4DD5E5" strokeWidth="1.2" markerEnd="url(#arrow-cyan)" />
-        <line x1="392" y1="289" x2="424" y2="289" stroke="#6F869E" strokeWidth="1.2" markerEnd="url(#arrow-muted)" />
+        <line x1="392" y1="125" x2="424" y2="125" stroke="#4DD5E5" strokeWidth="1.2" markerEnd={`url(#${arrowCyan})`} />
+        <line x1="392" y1="207" x2="424" y2="207" stroke="#4DD5E5" strokeWidth="1.2" markerEnd={`url(#${arrowCyan})`} />
+        <line x1="392" y1="289" x2="424" y2="289" stroke="#6F869E" strokeWidth="1.2" markerEnd={`url(#${arrowMuted})`} />
 
         {/* Column 3: Intelligence & Control */}
         <text x="430" y="76" fill="#9BAEC1" fontSize="10" fontFamily="JetBrains Mono, monospace" letterSpacing="0.06em">
@@ -129,9 +135,9 @@ export function EnterpriseArchitectureDiagram() {
         </g>
 
         {/* Connectors Col 3 -> Col 4 */}
-        <line x1="606" y1="125" x2="652" y2="125" stroke="#6F869E" strokeWidth="1.2" markerEnd="url(#arrow-muted)" />
-        <line x1="606" y1="207" x2="652" y2="207" stroke="#4DD5E5" strokeWidth="1.2" markerEnd="url(#arrow-cyan)" />
-        <line x1="606" y1="289" x2="652" y2="289" stroke="#6F869E" strokeWidth="1.2" markerEnd="url(#arrow-muted)" />
+        <line x1="606" y1="125" x2="652" y2="125" stroke="#6F869E" strokeWidth="1.2" markerEnd={`url(#${arrowMuted})`} />
+        <line x1="606" y1="207" x2="652" y2="207" stroke="#4DD5E5" strokeWidth="1.2" markerEnd={`url(#${arrowCyan})`} />
+        <line x1="606" y1="289" x2="652" y2="289" stroke="#6F869E" strokeWidth="1.2" markerEnd={`url(#${arrowMuted})`} />
 
         {/* Column 4: Business Operations */}
         <text x="658" y="47" fill="#7C92A8" fontSize="10" fontFamily="JetBrains Mono, monospace" letterSpacing="0.06em">
@@ -160,7 +166,7 @@ export function EnterpriseArchitectureDiagram() {
           stroke="#568DFF"
           strokeOpacity="0.55"
           strokeWidth="1.2"
-          markerEnd="url(#arrow-muted)"
+          markerEnd={`url(#${arrowMuted})`}
         />
         <text x="546" y="338" fill="#7C92A8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
           FEEDBACK &amp; REGRESSION LOOP
@@ -175,21 +181,26 @@ export function EnterpriseArchitectureDiagram() {
 }
 
 export function ConsultancyToEngineeringDiagram() {
+  const uid = useId().replace(/:/g, '');
+  const titleId = `practice-flow-title-${uid}`;
+  const descId = `practice-flow-desc-${uid}`;
+  const arrowId = `pf-arrow-${uid}`;
+
   return (
     <figure className="w-full bg-[#101B2A] border border-[#9BAEC1]/16 rounded-md p-5 sm:p-7">
       <svg
         viewBox="0 0 820 190"
         className="w-full h-auto block"
         role="img"
-        aria-labelledby="practice-flow-title practice-flow-desc"
+        aria-labelledby={`${titleId} ${descId}`}
       >
-        <title id="practice-flow-title">Integrated Consultancy to Engineering Model</title>
-        <desc id="practice-flow-desc">
+        <title id={titleId}>Integrated Consultancy to Engineering Model</title>
+        <desc id={descId}>
           Two connected practices: AI Consultancy handles framing, readiness, architecture, and governance, feeding through a clear decision gate into AI Engineering for build, integration, evaluation, and operations.
         </desc>
 
         <defs>
-          <marker id="pf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#4DD5E5" />
           </marker>
         </defs>
@@ -210,7 +221,7 @@ export function ConsultancyToEngineeringDiagram() {
         </text>
 
         {/* Decision Gate */}
-        <line x1="352" y1="85" x2="386" y2="85" stroke="#4DD5E5" strokeWidth="1.5" markerEnd="url(#pf-arrow)" />
+        <line x1="352" y1="85" x2="386" y2="85" stroke="#4DD5E5" strokeWidth="1.5" markerEnd={`url(#${arrowId})`} />
         <rect x="390" y="54" width="40" height="62" rx="3" fill="#080E18" stroke="#4DD5E5" strokeOpacity="0.6" />
         <text
           x="410"
@@ -224,7 +235,7 @@ export function ConsultancyToEngineeringDiagram() {
         >
           GATE
         </text>
-        <line x1="430" y1="85" x2="464" y2="85" stroke="#4DD5E5" strokeWidth="1.5" markerEnd="url(#pf-arrow)" />
+        <line x1="430" y1="85" x2="464" y2="85" stroke="#4DD5E5" strokeWidth="1.5" markerEnd={`url(#${arrowId})`} />
 
         {/* Practice 02 Block */}
         <rect x="468" y="20" width="336" height="130" rx="4" fill="#142235" stroke="#4DD5E5" strokeOpacity="0.45" />
@@ -251,6 +262,10 @@ export function ConsultancyToEngineeringDiagram() {
 }
 
 export function RagPipelineDiagram() {
+  const uid = useId().replace(/:/g, '');
+  const titleId = `rag-diag-title-${uid}`;
+  const descId = `rag-diag-desc-${uid}`;
+  const arrowId = `rag-arrow-${uid}`;
   const steps = [
     { num: '01', title: 'Document Ingestion', sub: 'Parse · Clean · Metadata' },
     { num: '02', title: 'Permission Indexing', sub: 'Chunks · Hybrid ACL' },
@@ -264,14 +279,14 @@ export function RagPipelineDiagram() {
       viewBox="0 0 820 180"
       className="w-full h-auto block"
       role="img"
-      aria-labelledby="rag-diag-title rag-diag-desc"
+      aria-labelledby={`${titleId} ${descId}`}
     >
-      <title id="rag-diag-title">Permission-Aware RAG Pipeline</title>
-      <desc id="rag-diag-desc">
+      <title id={titleId}>Permission-Aware RAG Pipeline</title>
+      <desc id={descId}>
         Five-stage retrieval-augmented generation pipeline covering ingestion, permissioned indexing, hybrid retrieval and re-ranking, citation-grounded generation, and automated evaluation.
       </desc>
       <defs>
-        <marker id="rag-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#4DD5E5" />
         </marker>
       </defs>
@@ -306,7 +321,7 @@ export function RagPipelineDiagram() {
                 y2="78"
                 stroke="#4DD5E5"
                 strokeWidth="1.2"
-                markerEnd="url(#rag-arrow)"
+                markerEnd={`url(#${arrowId})`}
               />
             )}
           </g>
@@ -318,7 +333,7 @@ export function RagPipelineDiagram() {
         stroke="#568DFF"
         strokeOpacity="0.5"
         strokeWidth="1.2"
-        markerEnd="url(#rag-arrow)"
+        markerEnd={`url(#${arrowId})`}
       />
       <text x="490" y="147" fill="#7C92A8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" textAnchor="middle">
         GOLDEN SET BENCHMARKS &amp; CHUNKING / RETRIEVAL TUNING
@@ -328,6 +343,10 @@ export function RagPipelineDiagram() {
 }
 
 export function AgentOrchestrationDiagram() {
+  const uid = useId().replace(/:/g, '');
+  const titleId = `agent-diag-title-${uid}`;
+  const descId = `agent-diag-desc-${uid}`;
+  const arrowId = `ag-arrow-${uid}`;
   const nodes = [
     { x: 18, w: 120, num: '01', title: 'Event Trigger', sub: 'API / Email / Queue' },
     { x: 162, w: 136, num: '02', title: 'Workflow State', sub: 'Explicit rules & caps' },
@@ -341,14 +360,14 @@ export function AgentOrchestrationDiagram() {
       viewBox="0 0 820 180"
       className="w-full h-auto block"
       role="img"
-      aria-labelledby="agent-diag-title agent-diag-desc"
+      aria-labelledby={`${titleId} ${descId}`}
     >
-      <title id="agent-diag-title">Bounded Agentic Workflow Orchestration</title>
-      <desc id="agent-diag-desc">
+      <title id={titleId}>Bounded Agentic Workflow Orchestration</title>
+      <desc id={descId}>
         Controlled multi-step workflow connecting event triggers to explicit state rules, permissioned tool calls, confidence-based human review gates, and audited actions.
       </desc>
       <defs>
-        <marker id="ag-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#4DD5E5" />
         </marker>
       </defs>
@@ -381,13 +400,13 @@ export function AgentOrchestrationDiagram() {
               y2="67"
               stroke="#4DD5E5"
               strokeWidth="1.2"
-              markerEnd="url(#ag-arrow)"
+              markerEnd={`url(#${arrowId})`}
             />
           )}
         </g>
       ))}
       {/* Human escalation branch */}
-      <line x1="556" y1="110" x2="556" y2="128" stroke="#4DD5E5" strokeWidth="1.2" markerEnd="url(#ag-arrow)" />
+      <line x1="556" y1="110" x2="556" y2="128" stroke="#4DD5E5" strokeWidth="1.2" markerEnd={`url(#${arrowId})`} />
       <rect x="466" y="130" width="180" height="36" rx="3" fill="#0C1624" stroke="#4DD5E5" strokeOpacity="0.45" />
       <text x="556" y="152" fill="#F1F4F7" fontSize="11" fontFamily="Plus Jakarta Sans, sans-serif" textAnchor="middle">
         Human Approval Queue (Exceptions)
@@ -397,6 +416,10 @@ export function AgentOrchestrationDiagram() {
 }
 
 export function EvaluationOpsDiagram() {
+  const uid = useId().replace(/:/g, '');
+  const titleId = `eval-diag-title-${uid}`;
+  const descId = `eval-diag-desc-${uid}`;
+  const arrowId = `ev-arrow-${uid}`;
   const lanes = [
     { num: '01', title: 'Offline Eval Suite', sub: 'Curated cases · Expected outputs' },
     { num: '02', title: 'CI/CD Quality Gate', sub: 'Block regressions before merge' },
@@ -409,14 +432,14 @@ export function EvaluationOpsDiagram() {
       viewBox="0 0 820 175"
       className="w-full h-auto block"
       role="img"
-      aria-labelledby="eval-diag-title eval-diag-desc"
+      aria-labelledby={`${titleId} ${descId}`}
     >
-      <title id="eval-diag-title">AI Evaluation, Deployment, and LLMOps Lifecycle</title>
-      <desc id="eval-diag-desc">
+      <title id={titleId}>AI Evaluation, Deployment, and LLMOps Lifecycle</title>
+      <desc id={descId}>
         Continuous quality loop linking offline evaluation datasets, CI/CD regression gates, staged rollout with fallback logic, and production telemetry.
       </desc>
       <defs>
-        <marker id="ev-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id={arrowId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1 L 10 5 L 0 9 z" fill="#4DD5E5" />
         </marker>
       </defs>
@@ -435,7 +458,7 @@ export function EvaluationOpsDiagram() {
               {l.sub}
             </text>
             {idx < lanes.length - 1 && (
-              <line x1={x + 180} y1="73" x2={x + 198} y2="73" stroke="#4DD5E5" strokeWidth="1.2" markerEnd="url(#ev-arrow)" />
+              <line x1={x + 180} y1="73" x2={x + 198} y2="73" stroke="#4DD5E5" strokeWidth="1.2" markerEnd={`url(#${arrowId})`} />
             )}
           </g>
         );
@@ -446,7 +469,7 @@ export function EvaluationOpsDiagram() {
         stroke="#568DFF"
         strokeOpacity="0.55"
         strokeWidth="1.2"
-        markerEnd="url(#ev-arrow)"
+        markerEnd={`url(#${arrowId})`}
       />
       <text x="410" y="143" fill="#7C92A8" fontSize="9.5" fontFamily="JetBrains Mono, monospace" textAnchor="middle">
         PRODUCTION FAILURE MODES ADDED BACK INTO EVALUATION DATASETS
@@ -456,6 +479,9 @@ export function EvaluationOpsDiagram() {
 }
 
 export function DeliveryLifecycleDiagram() {
+  const uid = useId().replace(/:/g, '');
+  const titleId = `lc-diag-title-${uid}`;
+  const descId = `lc-diag-desc-${uid}`;
   const stages = [
     { num: '01', name: 'Discover', gate: 'Scope' },
     { num: '02', name: 'Assess', gate: 'Go / Defer' },
@@ -471,10 +497,10 @@ export function DeliveryLifecycleDiagram() {
         viewBox="0 0 820 140"
         className="w-full h-auto block"
         role="img"
-        aria-labelledby="lc-diag-title lc-diag-desc"
+        aria-labelledby={`${titleId} ${descId}`}
       >
-        <title id="lc-diag-title">Six-Stage Delivery Lifecycle</title>
-        <desc id="lc-diag-desc">
+        <title id={titleId}>Six-Stage Delivery Lifecycle</title>
+        <desc id={descId}>
           Six sequential stages with decision gates: Discover, Assess, Architect, Engineer, Deploy, and Optimise.
         </desc>
         <line x1="64" y1="54" x2="756" y2="54" stroke="#9BAEC1" strokeOpacity="0.28" strokeWidth="1.5" />

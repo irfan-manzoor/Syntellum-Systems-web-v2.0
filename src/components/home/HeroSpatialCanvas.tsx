@@ -11,27 +11,39 @@ export function HeroSpatialCanvas() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let rafId = 0;
+    let width = 0;
+    let height = 0;
+    let inView = true;
+    let pageVisible = !document.hidden;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motionQuery.matches;
+    let disposed = false;
+    let elapsed = 0;
+    let lastTimestamp = 0;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let rafId = 0;
-    let width = 0;
-    let height = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const getDpr = () => Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
+      if (width <= 0 || height <= 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+      const dpr = getDpr();
+      const nextW = Math.max(1, Math.floor(width * dpr));
+      const nextH = Math.max(1, Math.floor(height * dpr));
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW;
+        canvas.height = nextH;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
 
     // Structured vertical architectural conduits aligned toward the right visual focal area
     const rails = Array.from({ length: 9 }, (_, i) => ({
@@ -48,10 +60,8 @@ export function HeroSpatialCanvas() {
       { ratioY: 0.84, speed: 0.062, offset: 0.55, cyan: false },
     ];
 
-    let start = performance.now();
-
-    const draw = (now: number) => {
-      const elapsed = (now - start) * 0.001;
+    const renderFrame = (timeSec: number) => {
+      if (width <= 0 || height <= 0) return;
       ctx.clearRect(0, 0, width, height);
 
       // Gentle radial vanishing perspective rays anchored behind the 3D stack
@@ -90,7 +100,7 @@ export function HeroSpatialCanvas() {
         ctx.stroke();
 
         // Traveling signal segment moving upward
-        const progress = (elapsed * rail.speed + rail.offset) % 1;
+        const progress = (timeSec * rail.speed + rail.offset) % 1;
         const segBottom = bottom - progress * (span + span * rail.length);
         const segTop = segBottom + span * rail.length;
         const clampedTop = Math.max(top, segBottom);
@@ -120,7 +130,7 @@ export function HeroSpatialCanvas() {
       // Subtle horizon sweeps
       for (const hp of horizonPulses) {
         const y = height * hp.ratioY;
-        const p = (elapsed * hp.speed + hp.offset) % 1;
+        const p = (timeSec * hp.speed + hp.offset) % 1;
         const headX = width * (p * 1.4 - 0.2);
         const tailX = headX - width * 0.28;
         const color = hp.cyan ? '77, 213, 229' : '86, 141, 255';
@@ -135,15 +145,101 @@ export function HeroSpatialCanvas() {
         ctx.lineTo(headX, y);
         ctx.stroke();
       }
-
-      rafId = requestAnimationFrame(draw);
     };
 
-    rafId = requestAnimationFrame(draw);
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTimestamp = 0;
+    };
+
+    const canAnimate = () => !disposed && inView && pageVisible && !reducedMotion && width > 0 && height > 0;
+
+    const tick = (now: number) => {
+      if (!canAnimate()) {
+        stopLoop();
+        return;
+      }
+      if (lastTimestamp > 0) {
+        elapsed += Math.min((now - lastTimestamp) * 0.001, 0.1);
+      }
+      lastTimestamp = now;
+      renderFrame(elapsed);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const syncPlayback = () => {
+      if (reducedMotion) {
+        stopLoop();
+        if (width > 0 && height > 0) ctx.clearRect(0, 0, width, height);
+        return;
+      }
+      if (canAnimate()) {
+        if (!rafId) {
+          lastTimestamp = 0;
+          rafId = requestAnimationFrame(tick);
+        }
+      } else {
+        stopLoop();
+      }
+    };
+
+    resize();
+    syncPlayback();
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            resize();
+            if (canAnimate()) {
+              renderFrame(elapsed);
+            }
+            syncPlayback();
+          })
+        : null;
+    if (resizeObserver) {
+      resizeObserver.observe(canvas);
+    } else {
+      window.addEventListener('resize', resize, { passive: true });
+    }
+
+    const intersectionObserver =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              inView = entries.some((entry) => entry.isIntersecting);
+              syncPlayback();
+            },
+            { threshold: 0 },
+          )
+        : null;
+    if (intersectionObserver) {
+      intersectionObserver.observe(canvas);
+    }
+
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      syncPlayback();
+    };
+
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches;
+      syncPlayback();
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    motionQuery.addEventListener('change', onMotionChange);
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      disposed = true;
+      stopLoop();
+      resizeObserver?.disconnect();
+      if (!resizeObserver) window.removeEventListener('resize', resize);
+      intersectionObserver?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      motionQuery.removeEventListener('change', onMotionChange);
     };
   }, []);
 

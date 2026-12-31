@@ -1,13 +1,39 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../router.tsx';
 import { DELIVERY_LIFECYCLE } from '../../content/approach.ts';
 
 export function InteractiveLifecycleDiagram() {
+  const uid = useId().replace(/:/g, '');
   const [selectedIdx, setSelectedIdx] = useState(0);
   const activeStage = DELIVERY_LIFECYCLE[selectedIdx];
   const isEngineering = selectedIdx >= 3;
   const progressPercent = (selectedIdx / (DELIVERY_LIFECYCLE.length - 1)) * 100;
+
+  const getTabId = (slug: string) => `stage-${uid}-tab-${slug}`;
+  const getPanelId = (slug: string) => `stage-${uid}-panel-${slug}`;
+
+  const handleKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    const total = DELIVERY_LIFECYCLE.length;
+    let next = idx;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      next = (idx + 1) % total;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      next = (idx - 1 + total) % total;
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      next = 0;
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      next = total - 1;
+    } else {
+      return;
+    }
+    setSelectedIdx(next);
+    document.getElementById(getTabId(DELIVERY_LIFECYCLE[next].slug))?.focus();
+  };
 
   return (
     <div className="arch-frame rounded-lg overflow-hidden">
@@ -56,18 +82,20 @@ export function InteractiveLifecycleDiagram() {
                   key={stage.slug}
                   type="button"
                   role="tab"
-                  id={`stage-tab-${stage.slug}`}
+                  id={getTabId(stage.slug)}
                   aria-selected={selected}
-                  aria-controls={`stage-panel-${stage.slug}`}
+                  aria-controls={getPanelId(stage.slug)}
+                  tabIndex={selected ? 0 : -1}
                   onClick={() => setSelectedIdx(idx)}
-                  className="group flex flex-col items-center text-center gap-3 focus:outline-none cursor-pointer"
+                  onKeyDown={(e) => handleKeyDown(e, idx)}
+                  className="group flex flex-col items-center text-center gap-3 rounded-sm py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4DD5E5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#070E19] cursor-pointer"
                 >
                   <span
-                    className={`relative z-10 w-12 h-12 rounded-full border flex items-center justify-center font-mono text-xs tabular-nums transition-all duration-200 ${
+                    className={`relative z-10 w-12 h-12 rounded-full border-2 flex items-center justify-center font-mono text-xs tabular-nums transition-all duration-200 ${
                       selected
                         ? engStage
-                          ? 'bg-[#4DD5E5] border-[#4DD5E5] text-[#080E18] font-semibold scale-110 shadow-[0_0_24px_rgba(77,213,229,0.65)]'
-                          : 'bg-[#568DFF] border-[#568DFF] text-[#080E18] font-semibold scale-110 shadow-[0_0_24px_rgba(86,141,255,0.65)]'
+                          ? 'bg-[#4DD5E5] border-[#4DD5E5] text-[#080E18] font-bold scale-110 ring-2 ring-[#4DD5E5]/45 ring-offset-2 ring-offset-[#070E19] shadow-[0_0_24px_rgba(77,213,229,0.65)]'
+                          : 'bg-[#568DFF] border-[#568DFF] text-[#080E18] font-bold scale-110 ring-2 ring-[#568DFF]/45 ring-offset-2 ring-offset-[#070E19] shadow-[0_0_24px_rgba(86,141,255,0.65)]'
                         : completed
                           ? 'bg-[#12263F] border-[#4DD5E5]/60 text-[#4DD5E5]'
                           : 'bg-[#080E18] border-[#9BAEC1]/28 text-[#9BAEC1] group-hover:border-[#4DD5E5] group-hover:text-[#F1F4F7]'
@@ -78,7 +106,9 @@ export function InteractiveLifecycleDiagram() {
                   <div className="space-y-0.5">
                     <span
                       className={`block text-sm font-semibold transition-colors ${
-                        selected ? 'text-[#F1F4F7]' : 'text-[#9BAEC1] group-hover:text-[#F1F4F7]'
+                        selected
+                          ? 'text-[#F1F4F7] underline underline-offset-4 decoration-[#4DD5E5]'
+                          : 'text-[#9BAEC1] group-hover:text-[#F1F4F7]'
                       }`}
                     >
                       {stage.name}
@@ -100,8 +130,8 @@ export function InteractiveLifecycleDiagram() {
       {/* Selected Stage Details Panel */}
       <div
         role="tabpanel"
-        id={`stage-panel-${activeStage.slug}`}
-        aria-labelledby={`stage-tab-${activeStage.slug}`}
+        id={getPanelId(activeStage.slug)}
+        aria-labelledby={getTabId(activeStage.slug)}
         key={activeStage.slug}
         className="p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start bg-[#0A1322]/85 backdrop-blur-sm panel-reveal"
       >

@@ -13,7 +13,7 @@ export function ConsultancyPage() {
     <div className="bg-[#080E18] text-[#F1F4F7]">
       {/* Header */}
       <section className="relative overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-20 border-b border-[#9BAEC1]/12 arch-grid-bg">
-        <PageHeroBackdrop src="/assets/aistudio/10_dab313ab.jpg" objectPosition="object-center" opacityClass="opacity-40" />
+        <PageHeroBackdrop src="/assets/images/practice-consultancy.webp" objectPosition="object-center" opacityClass="opacity-40" />
         <div className="relative max-w-7xl mx-auto px-6">
           <Breadcrumbs
             items={[

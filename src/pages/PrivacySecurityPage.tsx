@@ -29,7 +29,7 @@ export function PrivacySecurityPage() {
   return (
     <div className="bg-[#080E18] text-[#F1F4F7]">
       <section className="relative overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-20 border-b border-[#9BAEC1]/12 arch-grid-bg">
-        <PageHeroBackdrop src="/assets/aistudio/5_f4140c3b.jpg" objectPosition="object-bottom" opacityClass="opacity-38" />
+        <PageHeroBackdrop src="/assets/images/challenge-architecture.webp" objectPosition="object-bottom" opacityClass="opacity-38" />
         <div className="relative max-w-7xl mx-auto px-6">
           <Breadcrumbs
             items={[

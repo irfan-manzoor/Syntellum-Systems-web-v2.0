@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from '../../router.tsx';
 import {
@@ -24,6 +24,8 @@ interface CapabilityItem {
 }
 
 function OpportunityMatrixSvg() {
+  const uid = useId().replace(/:/g, '');
+  const gradId = `quad-priority-${uid}`;
   return (
     <svg
       viewBox="0 0 680 280"
@@ -32,7 +34,7 @@ function OpportunityMatrixSvg() {
       aria-label="AI opportunity mapping matrix plotting business value against data and operational readiness"
     >
       <defs>
-        <radialGradient id="quad-priority" cx="78%" cy="24%" r="52%">
+        <radialGradient id={gradId} cx="78%" cy="24%" r="52%">
           <stop offset="0%" stopColor="#568DFF" stopOpacity="0.24" />
           <stop offset="100%" stopColor="#568DFF" stopOpacity="0" />
         </radialGradient>
@@ -40,7 +42,7 @@ function OpportunityMatrixSvg() {
 
       {/* Outer Frame */}
       <rect x="64" y="20" width="590" height="212" rx="4" fill="#08111F" stroke="#9BAEC1" strokeOpacity="0.2" />
-      <rect x="359" y="20" width="295" height="106" fill="url(#quad-priority)" />
+      <rect x="359" y="20" width="295" height="106" fill={`url(#${gradId})`} />
 
       {/* Quadrant Dividers */}
       <line x1="359" y1="20" x2="359" y2="232" stroke="#9BAEC1" strokeOpacity="0.22" strokeDasharray="4 6" />
@@ -433,22 +435,58 @@ const CAPABILITIES: CapabilityItem[] = [
 ];
 
 export function CapabilityArchitectureMap() {
+  const uid = useId().replace(/:/g, '');
   const [activeId, setActiveId] = useState<string>('rag');
   const current = CAPABILITIES.find((c) => c.id === activeId) || CAPABILITIES[2];
   const consultancyItems = CAPABILITIES.filter((c) => c.practice === 'consultancy');
   const engineeringItems = CAPABILITIES.filter((c) => c.practice === 'engineering');
 
+  const getTabId = (id: string) => `cap-${uid}-tab-${id}`;
+  const getPanelId = (id: string) => `cap-${uid}-panel-${id}`;
+
+  const handleKeyDown = (e: React.KeyboardEvent, id: string) => {
+    const idx = CAPABILITIES.findIndex((c) => c.id === id);
+    const total = CAPABILITIES.length;
+    let next = idx;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      next = (idx + 1) % total;
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      next = (idx - 1 + total) % total;
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      next = 0;
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      next = total - 1;
+    } else {
+      return;
+    }
+    const nextId = CAPABILITIES[next].id;
+    setActiveId(nextId);
+    document.getElementById(getTabId(nextId))?.focus();
+  };
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-      {/* Left Grouped Interactive Navigation */}
+      {/* Left Grouped Interactive Navigation (single unified tablist for roving focus) */}
       <div className="lg:col-span-4 flex flex-col justify-between gap-6">
-        <div className="space-y-6">
+        <div
+          role="tablist"
+          aria-orientation="vertical"
+          aria-label="Technical capability architectures"
+          className="space-y-6"
+        >
           {/* AI Consultancy Group */}
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-mono text-[#568DFF] tracking-wider px-2 pb-1 border-b border-[#568DFF]/25">
+          <div role="presentation" className="space-y-1.5">
+            <p
+              aria-hidden="true"
+              className="text-[11px] font-mono text-[#568DFF] tracking-wider px-2 pb-1 border-b border-[#568DFF]/25"
+            >
               Practice 01 · AI Consultancy
             </p>
-            <div role="tablist" aria-label="AI Consultancy frameworks" className="space-y-1">
+            <div role="presentation" className="space-y-1">
               {consultancyItems.map((item) => {
                 const selected = item.id === activeId;
                 return (
@@ -456,13 +494,15 @@ export function CapabilityArchitectureMap() {
                     key={item.id}
                     type="button"
                     role="tab"
-                    id={`cap-tab-${item.id}`}
+                    id={getTabId(item.id)}
                     aria-selected={selected}
-                    aria-controls={`cap-panel-${item.id}`}
+                    aria-controls={getPanelId(item.id)}
+                    tabIndex={selected ? 0 : -1}
                     onClick={() => setActiveId(item.id)}
+                    onKeyDown={(e) => handleKeyDown(e, item.id)}
                     className={`w-full text-left px-3.5 py-3 rounded-sm border transition-all duration-150 cursor-pointer flex items-center justify-between gap-3 ${
                       selected
-                        ? 'bg-[#12223D] border-[#568DFF]/65 text-[#F1F4F7] shadow-[0_0_24px_-10px_rgba(86,141,255,0.6)]'
+                        ? 'bg-[#12223D] border-[#568DFF]/80 ring-1 ring-[#568DFF]/35 text-[#F1F4F7] shadow-[0_0_24px_-10px_rgba(86,141,255,0.6)]'
                         : 'bg-transparent border-transparent text-[#9BAEC1] hover:bg-[#101B2A]/65 hover:text-[#F1F4F7]'
                     }`}
                   >
@@ -472,7 +512,10 @@ export function CapabilityArchitectureMap() {
                       </span>
                       <span className="text-sm font-semibold">{item.label}</span>
                     </span>
-                    <ArrowRight className={`w-3.5 h-3.5 transition-transform ${selected ? 'text-[#568DFF] translate-x-0.5' : 'text-[#7C92A8] opacity-50'}`} />
+                    <ArrowRight
+                      aria-hidden="true"
+                      className={`w-3.5 h-3.5 transition-transform ${selected ? 'text-[#568DFF] translate-x-0.5' : 'text-[#7C92A8] opacity-50'}`}
+                    />
                   </button>
                 );
               })}
@@ -480,11 +523,14 @@ export function CapabilityArchitectureMap() {
           </div>
 
           {/* AI Engineering Group */}
-          <div className="space-y-1.5">
-            <p className="text-[11px] font-mono text-[#4DD5E5] tracking-wider px-2 pb-1 border-b border-[#4DD5E5]/25">
+          <div role="presentation" className="space-y-1.5">
+            <p
+              aria-hidden="true"
+              className="text-[11px] font-mono text-[#4DD5E5] tracking-wider px-2 pb-1 border-b border-[#4DD5E5]/25"
+            >
               Practice 02 · AI Engineering
             </p>
-            <div role="tablist" aria-label="AI Engineering architectures" className="space-y-1">
+            <div role="presentation" className="space-y-1">
               {engineeringItems.map((item) => {
                 const selected = item.id === activeId;
                 return (
@@ -492,13 +538,15 @@ export function CapabilityArchitectureMap() {
                     key={item.id}
                     type="button"
                     role="tab"
-                    id={`cap-tab-${item.id}`}
+                    id={getTabId(item.id)}
                     aria-selected={selected}
-                    aria-controls={`cap-panel-${item.id}`}
+                    aria-controls={getPanelId(item.id)}
+                    tabIndex={selected ? 0 : -1}
                     onClick={() => setActiveId(item.id)}
+                    onKeyDown={(e) => handleKeyDown(e, item.id)}
                     className={`w-full text-left px-3.5 py-3 rounded-sm border transition-all duration-150 cursor-pointer flex items-center justify-between gap-3 ${
                       selected
-                        ? 'bg-[#0F263A] border-[#4DD5E5]/65 text-[#F1F4F7] shadow-[0_0_24px_-10px_rgba(77,213,229,0.55)]'
+                        ? 'bg-[#0F263A] border-[#4DD5E5]/80 ring-1 ring-[#4DD5E5]/35 text-[#F1F4F7] shadow-[0_0_24px_-10px_rgba(77,213,229,0.55)]'
                         : 'bg-transparent border-transparent text-[#9BAEC1] hover:bg-[#101B2A]/65 hover:text-[#F1F4F7]'
                     }`}
                   >
@@ -508,7 +556,10 @@ export function CapabilityArchitectureMap() {
                       </span>
                       <span className="text-sm font-semibold">{item.label}</span>
                     </span>
-                    <ArrowRight className={`w-3.5 h-3.5 transition-transform ${selected ? 'text-[#4DD5E5] translate-x-0.5' : 'text-[#7C92A8] opacity-50'}`} />
+                    <ArrowRight
+                      aria-hidden="true"
+                      className={`w-3.5 h-3.5 transition-transform ${selected ? 'text-[#4DD5E5] translate-x-0.5' : 'text-[#7C92A8] opacity-50'}`}
+                    />
                   </button>
                 );
               })}
@@ -524,8 +575,8 @@ export function CapabilityArchitectureMap() {
       {/* Right Interactive Technical Schematic Stage */}
       <div
         role="tabpanel"
-        id={`cap-panel-${current.id}`}
-        aria-labelledby={`cap-tab-${current.id}`}
+        id={getPanelId(current.id)}
+        aria-labelledby={getTabId(current.id)}
         key={current.id}
         className={`relative lg:col-span-8 arch-frame rounded-lg overflow-hidden flex flex-col justify-between panel-reveal ${
           current.practice === 'consultancy' ? 'border-[#568DFF]/38' : 'border-[#4DD5E5]/34'

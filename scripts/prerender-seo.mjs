@@ -152,8 +152,7 @@ export async function prerenderSeoRoutes() {
   const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
   const seoConfig = JSON.parse(fs.readFileSync(seoConfigPath, 'utf-8'));
   const baseUrl = seoConfig.baseUrl || 'https://syntellum.si';
-  const defaultImage =
-    seoConfig.defaultImage || '/assets/images/backgrounds/8_abstract-systems-architecture_6b645614.jpg';
+  const defaultImage = seoConfig.defaultImage || '/assets/images/og-syntellum.jpg';
 
   const { render } = await import(pathToFileURL(ssrEntryPath).href);
 

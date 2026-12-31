@@ -1,5 +1,5 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronRight, Lock, Unlock } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Lock, Unlock } from 'lucide-react';
 import { Link } from '../../router.tsx';
 import {
   ARCHITECTURE_PRESETS,
@@ -25,26 +25,22 @@ const ORDERED_IDS: StratumId[] = ['01', '02', '03', '04', '05'];
 
 /**
  * Miniature semantic vector icons embedded cleanly inside each architectural slab so
- * the 3D structure communicates real systems engineering without text clutter.
+ * the dimensional structure communicates real systems engineering without clutter.
  */
 function LayerSubGlyphs({ id, lit, accent }: { id: StratumId; lit: boolean; accent: string }) {
   const stroke = lit ? accent : '#7C92A8';
   const op = lit ? 0.92 : 0.35;
 
   if (id === '01') {
-    // Information: DB cylinder + Document sheet + System grid
     return (
       <g transform="translate(418, 12)" opacity={op}>
-        {/* Database cylinder */}
         <ellipse cx="14" cy="6" rx="9" ry="3.2" fill="none" stroke={stroke} strokeWidth="1.1" />
         <path d="M5 6 v14 c0 1.8 4 3.2 9 3.2 s9 -1.4 9 -3.2 V6" fill="none" stroke={stroke} strokeWidth="1.1" />
         <path d="M5 13 c0 1.8 4 3.2 9 3.2 s9 -1.4 9 -3.2" fill="none" stroke={stroke} strokeWidth="0.9" opacity="0.7" />
-        {/* Document sheet */}
         <rect x="34" y="4" width="16" height="20" rx="1.5" fill="none" stroke={stroke} strokeWidth="1.1" />
         <line x1="38" y1="10" x2="46" y2="10" stroke={stroke} strokeWidth="0.9" />
         <line x1="38" y1="14" x2="46" y2="14" stroke={stroke} strokeWidth="0.9" />
         <line x1="38" y1="18" x2="43" y2="18" stroke={stroke} strokeWidth="0.9" />
-        {/* Business system blocks */}
         <rect x="60" y="5" width="9" height="8" rx="1" fill={lit ? accent : 'none'} fillOpacity="0.28" stroke={stroke} strokeWidth="1" />
         <rect x="72" y="5" width="9" height="8" rx="1" fill="none" stroke={stroke} strokeWidth="1" />
         <rect x="60" y="16" width="21" height="7" rx="1" fill="none" stroke={stroke} strokeWidth="1" />
@@ -52,21 +48,17 @@ function LayerSubGlyphs({ id, lit, accent }: { id: StratumId; lit: boolean; acce
     );
   }
   if (id === '02') {
-    // Intelligence: Model matrix cube + Vector retrieval nodes + Eval prism
     return (
       <g transform="translate(418, 12)" opacity={op}>
-        {/* Model cube */}
         <polygon points="14,3 25,9 25,21 14,27 3,21 3,9" fill={lit ? accent : 'none'} fillOpacity="0.18" stroke={stroke} strokeWidth="1.1" />
         <polyline points="3,9 14,15 25,9" fill="none" stroke={stroke} strokeWidth="0.9" />
         <line x1="14" y1="15" x2="14" y2="27" stroke={stroke} strokeWidth="0.9" />
-        {/* Retrieval vector constellation */}
         <circle cx="40" cy="8" r="2.2" fill={stroke} />
         <circle cx="52" cy="14" r="2.2" fill={stroke} />
         <circle cx="40" cy="21" r="2.2" fill={stroke} />
         <line x1="40" y1="8" x2="52" y2="14" stroke={stroke} strokeWidth="0.9" />
         <line x1="52" y1="14" x2="40" y2="21" stroke={stroke} strokeWidth="0.9" />
         <line x1="40" y1="8" x2="40" y2="21" stroke={stroke} strokeWidth="0.8" strokeDasharray="2 2" />
-        {/* Scoring bars */}
         <rect x="64" y="16" width="4" height="9" fill={stroke} />
         <rect x="70" y="11" width="4" height="14" fill={stroke} />
         <rect x="76" y="6" width="4" height="19" fill={stroke} />
@@ -74,7 +66,6 @@ function LayerSubGlyphs({ id, lit, accent }: { id: StratumId; lit: boolean; acce
     );
   }
   if (id === '03') {
-    // Orchestration: Agent diamond router + branching tool paths + approval gate
     return (
       <g transform="translate(418, 12)" opacity={op}>
         <polygon points="14,4 24,14 14,24 4,14" fill={lit ? accent : 'none'} fillOpacity="0.22" stroke={stroke} strokeWidth="1.1" />
@@ -82,14 +73,12 @@ function LayerSubGlyphs({ id, lit, accent }: { id: StratumId; lit: boolean; acce
         <line x1="24" y1="14" x2="36" y2="20" stroke={stroke} strokeWidth="1" />
         <rect x="36" y="4" width="12" height="8" rx="1.5" fill="none" stroke={stroke} strokeWidth="1" />
         <rect x="36" y="16" width="12" height="8" rx="1.5" fill="none" stroke={stroke} strokeWidth="1" />
-        {/* Human approval checkpoint shield */}
         <path d="M62 5 h14 v9 c0 5 -7 9 -7 9 s-7 -4 -7 -9 z" fill={lit ? accent : 'none'} fillOpacity="0.18" stroke={stroke} strokeWidth="1.1" />
         <polyline points="66,13 68.5,15.5 73,10.5" fill="none" stroke={stroke} strokeWidth="1.1" />
       </g>
     );
   }
   if (id === '04') {
-    // Integration: API gateway + ERP/CRM bi-directional bridge
     return (
       <g transform="translate(418, 12)" opacity={op}>
         <rect x="4" y="6" width="18" height="16" rx="2" fill="none" stroke={stroke} strokeWidth="1.1" />
@@ -104,13 +93,11 @@ function LayerSubGlyphs({ id, lit, accent }: { id: StratumId; lit: boolean; acce
       </g>
     );
   }
-  // 05 Operational Outcomes: App window + Decision line + Verified pulse
   return (
     <g transform="translate(418, 12)" opacity={op}>
       <rect x="4" y="4" width="32" height="21" rx="2" fill={lit ? accent : 'none'} fillOpacity="0.16" stroke={stroke} strokeWidth="1.1" />
       <line x1="4" y1="10" x2="36" y2="10" stroke={stroke} strokeWidth="0.9" />
       <polyline points="9,21 16,16 22,18 30,12" fill="none" stroke={stroke} strokeWidth="1.2" />
-      {/* Loop ring */}
       <path d="M48 19 a8 8 0 1 1 14 -3" fill="none" stroke={stroke} strokeWidth="1.1" />
       <polygon points="62,13 65,18 59,18" fill={stroke} />
       <circle cx="75" cy="14" r="4" fill={lit ? accent : 'none'} fillOpacity="0.85" stroke={stroke} strokeWidth="1" />
@@ -119,21 +106,33 @@ function LayerSubGlyphs({ id, lit, accent }: { id: StratumId; lit: boolean; acce
 }
 
 /**
- * Core isometric 5-layer architectural diagram with progressive state activation.
+ * Detailed isometric 5-layer architectural diagram with progressive state activation
+ * and instance-scoped SVG definition IDs so multiple explorers can coexist safely.
  */
 function ArchitectureStageSvg({
+  instanceId,
   layers,
   activeId,
   variant,
   emphasizedStrata,
   onSelect,
 }: {
+  instanceId: string;
   layers: ArchitectureLayerContent[];
   activeId: StratumId;
   variant: ArchitectureVariant;
   emphasizedStrata: StratumId[];
   onSelect: (id: StratumId) => void;
 }) {
+  const titleId = `iae-svg-title-${instanceId}`;
+  const descId = `iae-svg-desc-${instanceId}`;
+  const cyanSlabId = `iae-cyan-slab-${instanceId}`;
+  const blueSlabId = `iae-blue-slab-${instanceId}`;
+  const builtSlabId = `iae-built-slab-${instanceId}`;
+  const ghostSlabId = `iae-ghost-slab-${instanceId}`;
+  const spineGradId = `iae-spine-grad-${instanceId}`;
+  const glowId = `iae-glow-${instanceId}`;
+
   const activeIndex = ORDERED_IDS.indexOf(activeId);
   const allComplete = variant === 'full' && activeId === '05';
   const yPositions: Record<StratumId, number> = {
@@ -149,37 +148,37 @@ function ArchitectureStageSvg({
       viewBox="0 0 600 442"
       className="w-full h-auto block select-none overflow-visible"
       role="group"
-      aria-labelledby="ia-explorer-svg-title ia-explorer-svg-desc"
+      aria-labelledby={`${titleId} ${descId}`}
     >
-      <title id="ia-explorer-svg-title">The Intelligence Architecture — Five Progressive Layers</title>
-      <desc id="ia-explorer-svg-desc">
+      <title id={titleId}>The Intelligence Architecture — Five Progressive Layers</title>
+      <desc id={descId}>
         Interactive five-layer architectural structure progressing from Information (01), Intelligence (02), Orchestration (03), Integration (04), to Operational Outcomes (05).
       </desc>
 
       <defs>
-        <linearGradient id="iae-cyan-slab" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={cyanSlabId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#1B4D6A" stopOpacity="0.92" />
           <stop offset="100%" stopColor="#0C2236" stopOpacity="0.94" />
         </linearGradient>
-        <linearGradient id="iae-blue-slab" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={blueSlabId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#1E3F78" stopOpacity="0.92" />
           <stop offset="100%" stopColor="#0D1D3A" stopOpacity="0.94" />
         </linearGradient>
-        <linearGradient id="iae-built-slab" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={builtSlabId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#132A42" stopOpacity="0.78" />
           <stop offset="100%" stopColor="#0A1728" stopOpacity="0.82" />
         </linearGradient>
-        <linearGradient id="iae-ghost-slab" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={ghostSlabId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#0E1A2B" stopOpacity="0.34" />
           <stop offset="100%" stopColor="#070E1A" stopOpacity="0.38" />
         </linearGradient>
-        <linearGradient id="iae-spine-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+        <linearGradient id={spineGradId} x1="0%" y1="100%" x2="0%" y2="0%">
           <stop offset="0%" stopColor="#4DD5E5" stopOpacity="0.9" />
           <stop offset="50%" stopColor="#568DFF" stopOpacity="0.85" />
           <stop offset="100%" stopColor="#4DD5E5" stopOpacity="0.95" />
         </linearGradient>
-        <filter id="iae-glow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="3.2" result="blur" />
+        <filter id={glowId} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
             <feMergeNode in="SourceGraphic" />
@@ -187,7 +186,7 @@ function ArchitectureStageSvg({
         </filter>
       </defs>
 
-      {/* Outer Spatial Frame Ellipses */}
+      {/* Outer Spatial Frame Ellipse */}
       <ellipse
         cx="296"
         cy="226"
@@ -200,7 +199,7 @@ function ArchitectureStageSvg({
         strokeDasharray="6 10"
       />
 
-      {/* Base Perspective Foundation Grid below Layer 01 */}
+      {/* Base Perspective Foundation Grid */}
       <g opacity={activeIndex >= 0 ? 0.5 : 0.25}>
         <polygon points="84,412 508,412 558,434 34,434" fill="#0B192B" fillOpacity="0.45" stroke="#4DD5E5" strokeOpacity="0.22" strokeWidth="0.8" />
         <line x1="190" y1="412" x2="164" y2="434" stroke="#4DD5E5" strokeOpacity="0.18" strokeWidth="0.7" />
@@ -208,21 +207,19 @@ function ArchitectureStageSvg({
         <line x1="402" y1="412" x2="428" y2="434" stroke="#4DD5E5" strokeOpacity="0.18" strokeWidth="0.7" />
       </g>
 
-      {/* Vertical Ascending Backbone Conduits (active height tracks progressive state!) */}
+      {/* Vertical Ascending Backbone Conduits */}
       {[156, 296, 436].map((cx, i) => {
         const bottomY = 408;
         const activeTopY = yPositions[activeId] + 24;
         return (
           <g key={cx}>
-            {/* Full ghost rail */}
             <line x1={cx} y1={bottomY} x2={cx} y2={62} stroke="#9BAEC1" strokeOpacity="0.12" strokeWidth="1" strokeDasharray="3 5" />
-            {/* Activated illuminated spine using GPU-composited scaleY anchored at bottomY */}
             <line
               x1={cx}
               y1={bottomY}
               x2={cx}
               y2={62}
-              stroke="url(#iae-spine-grad)"
+              stroke={`url(#${spineGradId})`}
               strokeWidth={i === 1 ? 2.2 : 1.3}
               strokeOpacity={i === 1 ? 0.65 : 0.35}
               style={{
@@ -240,14 +237,14 @@ function ArchitectureStageSvg({
               stroke={i === 1 ? '#4DD5E5' : '#568DFF'}
               strokeWidth={i === 1 ? 2.4 : 1.6}
               strokeLinecap="round"
-              filter="url(#iae-glow)"
+              filter={i === 1 ? `url(#${glowId})` : undefined}
               className={`signal-line ${i === 1 ? 'signal-line-delay-1' : i === 2 ? 'signal-line-delay-2' : ''}`}
             />
           </g>
         );
       })}
 
-      {/* Outer Evaluation Return Loop (Lights up fully at STATE 05 or in engineering/editorial) */}
+      {/* Outer Evaluation Return Loop */}
       <path
         d="M 526 66 C 584 66, 586 382, 526 382"
         fill="none"
@@ -263,7 +260,7 @@ function ArchitectureStageSvg({
           fill="none"
           stroke="#4DD5E5"
           strokeWidth="2.2"
-          filter="url(#iae-glow)"
+          filter={`url(#${glowId})`}
           className="signal-line-fast"
         />
       )}
@@ -312,7 +309,7 @@ function ArchitectureStageSvg({
         GOVERNANCE &amp; RBAC
       </text>
 
-      {/* Five Isometric Platforms — rendered bottom-to-top */}
+      {/* Five Isometric Platforms */}
       {layers.map((layer) => {
         const idx = ORDERED_IDS.indexOf(layer.id);
         const isSelected = layer.id === activeId;
@@ -341,8 +338,8 @@ function ArchitectureStageSvg({
             role="button"
             tabIndex={0}
             aria-pressed={isSelected}
-            aria-label={`Select layer ${layer.id}: ${layer.title}`}
-            className="cursor-pointer focus:outline-none"
+            aria-label={`Select layer ${layer.id}: ${layer.title}${isSelected ? ' (selected)' : ''}`}
+            className="cursor-pointer focus:outline-none focus-visible:opacity-100"
             style={{
               transition: 'opacity 360ms ease',
               opacity: isSelected ? 1 : isActivated ? 0.92 : 0.42,
@@ -371,33 +368,33 @@ function ArchitectureStageSvg({
               fill={
                 isSelected
                   ? layer.accent === '#4DD5E5'
-                    ? 'url(#iae-cyan-slab)'
-                    : 'url(#iae-blue-slab)'
+                    ? `url(#${cyanSlabId})`
+                    : `url(#${blueSlabId})`
                   : isActivated
-                    ? 'url(#iae-built-slab)'
-                    : 'url(#iae-ghost-slab)'
+                    ? `url(#${builtSlabId})`
+                    : `url(#${ghostSlabId})`
               }
               stroke={isSelected ? layer.accent : isActivated ? '#4DD5E5' : '#9BAEC1'}
               strokeOpacity={isSelected ? 0.98 : isActivated ? 0.42 : 0.22}
-              strokeWidth={isSelected ? 1.7 : 0.95}
+              strokeWidth={isSelected ? 1.8 : 0.95}
               strokeDasharray={isActivated ? undefined : '4 4'}
-              filter={isSelected ? 'url(#iae-glow)' : undefined}
+              filter={isSelected ? `url(#${glowId})` : undefined}
             />
 
-            {/* Active corner registration marks */}
+            {/* Active corner registration marks (non-color indicator of selection) */}
             {isSelected && (
               <>
                 <polyline
                   points={`${topLeft[0] - 6},${topLeft[1] + 9} ${topLeft[0] - 1},${topLeft[1] - 3} ${topLeft[0] + 18},${topLeft[1] - 3}`}
                   fill="none"
                   stroke={layer.accent}
-                  strokeWidth="1.5"
+                  strokeWidth="1.6"
                 />
                 <polyline
                   points={`${topRight[0] + 6},${topRight[1] + 9} ${topRight[0] + 1},${topRight[1] - 3} ${topRight[0] - 18},${topRight[1] - 3}`}
                   fill="none"
                   stroke={layer.accent}
-                  strokeWidth="1.5"
+                  strokeWidth="1.6"
                 />
               </>
             )}
@@ -436,7 +433,7 @@ function ArchitectureStageSvg({
               {layer.title}
             </text>
 
-            {/* Short concise technical label inside slab (capped to stay clear of right glyphs at x=418) */}
+            {/* Concise technical label kept clear of right glyphs at x=418 */}
             <text
               x="130"
               y={y + 37}
@@ -460,9 +457,9 @@ function ArchitectureStageSvg({
 }
 
 /**
- * Reusable Signature Experience: The Intelligence Architecture.
- * Supports full progressive-interactive homepage mode plus consultancy, engineering,
- * industry, and editorial presets without duplicating component code.
+ * Reusable Signature Experience: The Intelligence Architecture Explorer.
+ * Organizes every layer in a business-first hierarchy:
+ * 1) Business purpose -> 2) Operational application -> 3) Engineering detail.
  */
 export function IntelligenceArchitectureExplorer({
   variant = 'full',
@@ -473,6 +470,7 @@ export function IntelligenceArchitectureExplorer({
   id = 'intelligence-architecture',
   className = '',
 }: IntelligenceArchitectureExplorerProps) {
+  const instanceId = useId().replace(/:/g, '');
   const preset = ARCHITECTURE_PRESETS[variant];
   const [activeId, setActiveId] = useState<StratumId>(preset.defaultActive);
   const [scrollSync, setScrollSync] = useState(preset.showScrollStory);
@@ -480,9 +478,10 @@ export function IntelligenceArchitectureExplorer({
   const [isClient, setIsClient] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
-  const stepRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const stepRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  const activeIdx = ORDERED_IDS.indexOf(activeId);
+  const orderedLayerIds = useMemo(() => layers.map((l) => l.id), [layers]);
+  const activeIdx = Math.max(0, orderedLayerIds.indexOf(activeId));
   const currentLayer = layers.find((l) => l.id === activeId) || layers[0];
 
   useEffect(() => {
@@ -492,7 +491,7 @@ export function IntelligenceArchitectureExplorer({
   // Pause CSS/Canvas animations whenever the explorer leaves the viewport
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    if (!el || !('IntersectionObserver' in window)) return;
 
     const obs = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
@@ -502,7 +501,7 @@ export function IntelligenceArchitectureExplorer({
     return () => obs.disconnect();
   }, []);
 
-  // Non-rigid progressive scroll storytelling (disabled once user explicitly locks a layer)
+  // Progressive scroll storytelling (authoritatively paused once user selects directly)
   useEffect(() => {
     if (!preset.showScrollStory || !scrollSync) return;
     if (
@@ -519,11 +518,10 @@ export function IntelligenceArchitectureExplorer({
       let closestId: StratumId | null = null;
       let closestDist = Infinity;
 
-      for (const sid of ORDERED_IDS) {
+      for (const sid of orderedLayerIds) {
         const node = stepRefs.current[sid];
         if (!node) continue;
         const rect = node.getBoundingClientRect();
-        // Only engage once the checkpoint rail is near the viewport
         if (rect.bottom < 0 || rect.top > window.innerHeight * 1.1) continue;
         const center = rect.top + rect.height / 2;
         const dist = Math.abs(center - focalY);
@@ -551,7 +549,7 @@ export function IntelligenceArchitectureExplorer({
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [preset.showScrollStory, scrollSync]);
+  }, [preset.showScrollStory, scrollSync, orderedLayerIds]);
 
   const handleManualSelect = (layerId: StratumId) => {
     setScrollSync(false);
@@ -560,36 +558,39 @@ export function IntelligenceArchitectureExplorer({
 
   const stepPrev = () => {
     setScrollSync(false);
-    const nextIdx = (activeIdx - 1 + ORDERED_IDS.length) % ORDERED_IDS.length;
-    setActiveId(ORDERED_IDS[nextIdx]);
+    const nextIdx = (activeIdx - 1 + orderedLayerIds.length) % orderedLayerIds.length;
+    setActiveId(orderedLayerIds[nextIdx]);
   };
 
   const stepNext = () => {
     setScrollSync(false);
-    const nextIdx = (activeIdx + 1) % ORDERED_IDS.length;
-    setActiveId(ORDERED_IDS[nextIdx]);
+    const nextIdx = (activeIdx + 1) % orderedLayerIds.length;
+    setActiveId(orderedLayerIds[nextIdx]);
   };
+
+  const getTabId = (layerId: StratumId) => `iae-${instanceId}-tab-${layerId}`;
+  const getPanelId = (layerId: StratumId) => `iae-${instanceId}-panel-${layerId}`;
 
   const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
     let next = idx;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
-      next = (idx + 1) % ORDERED_IDS.length;
+      next = (idx + 1) % orderedLayerIds.length;
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
-      next = (idx - 1 + ORDERED_IDS.length) % ORDERED_IDS.length;
+      next = (idx - 1 + orderedLayerIds.length) % orderedLayerIds.length;
     } else if (e.key === 'Home') {
       e.preventDefault();
       next = 0;
     } else if (e.key === 'End') {
       e.preventDefault();
-      next = ORDERED_IDS.length - 1;
+      next = orderedLayerIds.length - 1;
     } else {
       return;
     }
-    const nextId = ORDERED_IDS[next];
+    const nextId = orderedLayerIds[next];
     handleManualSelect(nextId);
-    document.getElementById(`iae-tab-${nextId}`)?.focus();
+    document.getElementById(getTabId(nextId))?.focus();
   };
 
   const isCompact = variant === 'editorial' || variant === 'industry';
@@ -602,7 +603,7 @@ export function IntelligenceArchitectureExplorer({
         isCompact ? 'py-14 rounded-xl border border-[#9BAEC1]/16' : 'py-24 lg:py-32'
       } ${!inView ? 'ia-paused' : ''} ${className}`}
     >
-      {/* Lazy-loaded lightweight ambient canvas — automatically paused off-screen */}
+      {/* Lazy-loaded lightweight ambient canvas — paused off-screen, hidden tab, or reduced motion */}
       {isClient && !isCompact && (
         <Suspense fallback={null}>
           <LazyAmbientCanvas activeLayerIndex={activeIdx} paused={!inView} />
@@ -631,7 +632,7 @@ export function IntelligenceArchitectureExplorer({
           </p>
         </div>
 
-        {/* Direct Exploration Control Rail (Accessible Tabs + Prev/Next + Scroll Sync) */}
+        {/* Direct Exploration Control Rail (Accessible Tabs + Prev/Next + Scroll Sync Toggle) */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#9BAEC1]/16">
           <div
             role="tablist"
@@ -646,19 +647,19 @@ export function IntelligenceArchitectureExplorer({
                   key={layer.id}
                   type="button"
                   role="tab"
-                  id={`iae-tab-${layer.id}`}
+                  id={getTabId(layer.id)}
                   aria-selected={selected}
-                  aria-controls={`iae-panel-${layer.id}`}
+                  aria-controls={getPanelId(layer.id)}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => handleManualSelect(layer.id)}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`min-h-[42px] px-3.5 py-2 rounded-sm border text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+                  className={`relative min-h-[42px] px-3.5 py-2 rounded-sm border text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer flex items-center gap-2 whitespace-nowrap ${
                     selected
                       ? layer.accent === '#568DFF'
-                        ? 'bg-[#122444] border-[#568DFF]/80 text-[#F1F4F7] shadow-[0_0_20px_-8px_rgba(86,141,255,0.75)]'
-                        : 'bg-[#0F2A3E] border-[#4DD5E5]/80 text-[#F1F4F7] shadow-[0_0_20px_-8px_rgba(77,213,229,0.75)]'
+                        ? 'bg-[#122444] border-[#568DFF]/85 text-[#F1F4F7] shadow-[0_0_20px_-8px_rgba(86,141,255,0.75)] ring-1 ring-[#568DFF]/45'
+                        : 'bg-[#0F2A3E] border-[#4DD5E5]/85 text-[#F1F4F7] shadow-[0_0_20px_-8px_rgba(77,213,229,0.75)] ring-1 ring-[#4DD5E5]/45'
                       : passed
-                        ? 'bg-[#0C1829] border-[#4DD5E5]/28 text-[#CBD7E3] hover:border-[#4DD5E5]/60'
+                        ? 'bg-[#0C1829] border-[#4DD5E5]/30 text-[#CBD7E3] hover:border-[#4DD5E5]/60'
                         : 'bg-transparent border-[#9BAEC1]/18 text-[#9BAEC1] hover:text-[#F1F4F7] hover:border-[#9BAEC1]/38'
                   }`}
                 >
@@ -669,6 +670,12 @@ export function IntelligenceArchitectureExplorer({
                     {layer.id}
                   </span>
                   <span>{layer.shortName}</span>
+                  {selected && (
+                    <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-current" />
+                  )}
+                  {!selected && passed && (
+                    <Check aria-hidden="true" className="w-3 h-3 text-[#4DD5E5]/80" />
+                  )}
                 </button>
               );
             })}
@@ -721,6 +728,7 @@ export function IntelligenceArchitectureExplorer({
               </div>
 
               <ArchitectureStageSvg
+                instanceId={instanceId}
                 layers={layers}
                 activeId={activeId}
                 variant={variant}
@@ -728,7 +736,7 @@ export function IntelligenceArchitectureExplorer({
                 onSelect={handleManualSelect}
               />
 
-              {/* Subtle progression meter bar */}
+              {/* Progression meter bar */}
               <div className="mt-4 pt-3 border-t border-[#9BAEC1]/14 space-y-2">
                 <div className="h-[2px] w-full bg-[#9BAEC1]/16 overflow-hidden rounded-full">
                   <div
@@ -749,18 +757,19 @@ export function IntelligenceArchitectureExplorer({
             </div>
           </div>
 
-          {/* Right Column: Rich Active Information Panel + Optional Progressive Scroll Story */}
+          {/* Right Column: Business-First Explanatory Hierarchy + Semantic Scroll Story Checkpoints */}
           <div className="lg:col-span-6 space-y-6">
             <span className="sr-only" aria-live="polite">
               {currentLayer.stateLabel}: {currentLayer.title}
             </span>
+
             {/* Active Layer Detail Panel */}
             <div
               role="tabpanel"
-              id={`iae-panel-${currentLayer.id}`}
-              aria-labelledby={`iae-tab-${currentLayer.id}`}
+              id={getPanelId(currentLayer.id)}
+              aria-labelledby={getTabId(currentLayer.id)}
               key={currentLayer.id}
-              className="arch-frame rounded-xl p-6 sm:p-8 space-y-6 panel-reveal"
+              className="arch-frame rounded-xl p-6 sm:p-8 space-y-7 panel-reveal"
               style={{
                 borderColor:
                   currentLayer.accent === '#568DFF'
@@ -768,15 +777,14 @@ export function IntelligenceArchitectureExplorer({
                     : 'rgba(77,213,229,0.38)',
               }}
             >
+              {/* Layer Identity Header */}
               <div className="space-y-2.5 border-b border-[#9BAEC1]/14 pb-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className="text-xs font-mono tracking-[0.14em] uppercase"
-                    style={{ color: currentLayer.accent }}
-                  >
-                    {currentLayer.stateLabel} · {currentLayer.practiceLabel}
-                  </span>
-                </div>
+                <span
+                  className="text-xs font-mono tracking-[0.14em] uppercase"
+                  style={{ color: currentLayer.accent }}
+                >
+                  {currentLayer.stateLabel} · {currentLayer.practiceLabel}
+                </span>
                 <h3 className="text-2xl sm:text-3xl font-semibold text-[#F1F4F7] tracking-tight">
                   {currentLayer.id}. {currentLayer.title}
                 </h3>
@@ -785,110 +793,146 @@ export function IntelligenceArchitectureExplorer({
                 </p>
               </div>
 
-              {/* Purpose */}
-              <div className="space-y-1.5">
-                <h4 className="text-[11px] font-mono text-[#7C92A8] tracking-[0.12em] uppercase">
-                  Purpose
-                </h4>
-                <p className="text-sm text-[#A9BCCD] leading-relaxed">{currentLayer.purpose}</p>
-              </div>
-
-              {/* Inputs -> Outputs */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                <div className="bg-[#070E1A]/75 border border-[#9BAEC1]/14 rounded-sm p-4 space-y-2">
-                  <h4 className="text-[10px] font-mono text-[#7C92A8] tracking-[0.12em] uppercase">
-                    Typical inputs
-                  </h4>
-                  <ul className="space-y-1 text-xs text-[#CBD7E3]">
-                    {currentLayer.inputs.map((inp) => (
-                      <li key={inp} className="flex items-center gap-2">
-                        <span className="w-1 h-1 rounded-full bg-[#7C92A8]" />
-                        {inp}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="bg-[#070E1A]/75 border border-[#4DD5E5]/24 rounded-sm p-4 space-y-2">
-                  <h4 className="text-[10px] font-mono text-[#4DD5E5] tracking-[0.12em] uppercase">
-                    Typical outputs
-                  </h4>
-                  <ul className="space-y-1 text-xs text-[#F1F4F7]">
-                    {currentLayer.outputs.map((out) => (
-                      <li key={out} className="flex items-center gap-2">
-                        <span className="w-1 h-1 rounded-full bg-[#4DD5E5]" />
-                        {out}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Relevant Technologies */}
+              {/* 1. Business Purpose — Why does this layer matter? */}
               <div className="space-y-2">
-                <h4 className="text-[11px] font-mono text-[#7C92A8] tracking-[0.12em] uppercase">
-                  Representative technologies
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {currentLayer.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 text-[11px] font-mono text-[#CBD7E3] bg-[#0B1525] border border-[#9BAEC1]/20 rounded-sm"
-                    >
-                      {tech}
+                <div className="flex items-center gap-2 text-[11px] font-mono tracking-[0.12em] uppercase">
+                  <span className="text-[#4DD5E5] tabular-nums">01</span>
+                  <h4 className="text-[#F1F4F7]">Business purpose</h4>
+                  <span className="text-[#7C92A8] normal-case tracking-normal">— Why it matters</span>
+                </div>
+                <p className="text-sm text-[#CBD7E3] leading-relaxed">{currentLayer.purpose}</p>
+              </div>
+
+              {/* 2. Operational Application — What does it enable? */}
+              <div className="space-y-3 rounded-md bg-[#091526] border border-[#9BAEC1]/20 p-5">
+                <div className="flex items-center gap-2 text-[11px] font-mono tracking-[0.12em] uppercase">
+                  <span className="text-[#4DD5E5] tabular-nums">02</span>
+                  <h4 className="text-[#F1F4F7]">Operational application</h4>
+                  <span className="text-[#7C92A8] normal-case tracking-normal">— What it enables</span>
+                </div>
+                <div className="space-y-1.5">
+                  <p className="text-sm sm:text-[15px] font-semibold text-[#F1F4F7]">
+                    {currentLayer.illustrativeApplication.title}
+                  </p>
+                  <p className="text-xs sm:text-[13px] text-[#A9BCCD] leading-relaxed">
+                    {currentLayer.illustrativeApplication.detail}
+                  </p>
+                </div>
+                {/* Consultancy & Engineering Perspectives */}
+                <div className="pt-3 border-t border-[#9BAEC1]/14 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <span className="block font-mono text-[10px] text-[#568DFF] uppercase tracking-wider mb-1">
+                      Consultancy lens
                     </span>
-                  ))}
+                    <span className="text-[#CBD7E3] leading-relaxed">
+                      {currentLayer.consultancyLink}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block font-mono text-[10px] text-[#4DD5E5] uppercase tracking-wider mb-1">
+                      Engineering lens
+                    </span>
+                    <span className="text-[#CBD7E3] leading-relaxed">
+                      {currentLayer.engineeringLink}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              {/* Illustrative Business Application */}
-              <div className="rounded-sm bg-[#091526] border border-[#9BAEC1]/18 p-4 space-y-1.5">
-                <p className="text-[10px] font-mono text-[#4DD5E5] tracking-[0.12em] uppercase">
-                  Illustrative business application
-                </p>
-                <p className="text-sm font-semibold text-[#F1F4F7]">
-                  {currentLayer.illustrativeApplication.title}
-                </p>
-                <p className="text-xs sm:text-[13px] text-[#A9BCCD] leading-relaxed">
-                  {currentLayer.illustrativeApplication.detail}
-                </p>
-              </div>
+              {/* 3. Engineering Detail — How is it implemented? */}
+              <div className="space-y-5 pt-1 border-t border-[#9BAEC1]/14">
+                <div className="flex items-center gap-2 text-[11px] font-mono tracking-[0.12em] uppercase pt-4">
+                  <span className="text-[#4DD5E5] tabular-nums">03</span>
+                  <h4 className="text-[#F1F4F7]">Engineering detail</h4>
+                  <span className="text-[#7C92A8] normal-case tracking-normal">— How it is built</span>
+                </div>
 
-              {/* Engineering Considerations */}
-              <div className="space-y-2">
-                <h4 className="text-[11px] font-mono text-[#7C92A8] tracking-[0.12em] uppercase">
-                  Engineering considerations
-                </h4>
-                <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#A9BCCD]">
-                  {currentLayer.engineeringConsiderations.map((ec) => (
-                    <li key={ec} className="leading-relaxed flex items-start gap-2">
-                      <ChevronRight className="w-3.5 h-3.5 text-[#4DD5E5] shrink-0 mt-0.5" />
-                      <span>{ec}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* Inputs -> Outputs */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="bg-[#070E1A]/75 border border-[#9BAEC1]/14 rounded-sm p-4 space-y-2">
+                    <h5 className="text-[10px] font-mono text-[#7C92A8] tracking-[0.12em] uppercase">
+                      Typical inputs
+                    </h5>
+                    <ul className="space-y-1 text-xs text-[#CBD7E3]">
+                      {currentLayer.inputs.map((inp) => (
+                        <li key={inp} className="flex items-center gap-2">
+                          <span aria-hidden="true" className="w-1 h-1 rounded-full bg-[#7C92A8] shrink-0" />
+                          <span>{inp}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="bg-[#070E1A]/75 border border-[#4DD5E5]/24 rounded-sm p-4 space-y-2">
+                    <h5 className="text-[10px] font-mono text-[#4DD5E5] tracking-[0.12em] uppercase">
+                      Typical outputs
+                    </h5>
+                    <ul className="space-y-1 text-xs text-[#F1F4F7]">
+                      {currentLayer.outputs.map((out) => (
+                        <li key={out} className="flex items-center gap-2">
+                          <span aria-hidden="true" className="w-1 h-1 rounded-full bg-[#4DD5E5] shrink-0" />
+                          <span>{out}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Representative Technologies */}
+                <div className="space-y-2">
+                  <h5 className="text-[10px] font-mono text-[#7C92A8] tracking-[0.12em] uppercase">
+                    Representative technologies
+                  </h5>
+                  <div className="flex flex-wrap gap-2">
+                    {currentLayer.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 text-[11px] font-mono text-[#CBD7E3] bg-[#0B1525] border border-[#9BAEC1]/20 rounded-sm"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Engineering Considerations */}
+                <div className="space-y-2">
+                  <h5 className="text-[10px] font-mono text-[#7C92A8] tracking-[0.12em] uppercase">
+                    Key considerations
+                  </h5>
+                  <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#A9BCCD]">
+                    {currentLayer.engineeringConsiderations.map((ec) => (
+                      <li key={ec} className="leading-relaxed flex items-start gap-2">
+                        <ChevronRight aria-hidden="true" className="w-3.5 h-3.5 text-[#4DD5E5] shrink-0 mt-0.5" />
+                        <span>{ec}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
 
-            {/* Progressive Scroll Storytelling Rail (Desktop only, non-blocking) */}
+            {/* Progressive Scroll Storytelling Rail (Semantic buttons, desktop only, non-blocking) */}
             {preset.showScrollStory && (
               <div className="hidden lg:block space-y-2 pt-2">
                 <p className="text-[10px] font-mono text-[#7C92A8] tracking-[0.14em] uppercase px-1">
-                  Scroll narrative checkpoints (or click any layer)
+                  Narrative checkpoints (click any layer to lock)
                 </p>
                 <div className="space-y-2">
                   {layers.map((step) => {
                     const isCurrent = step.id === activeId;
                     return (
-                      <div
+                      <button
                         key={step.id}
+                        type="button"
                         data-ia-step={step.id}
+                        aria-pressed={isCurrent}
                         ref={(el) => {
                           stepRefs.current[step.id] = el;
                         }}
-                        className={`p-4 rounded-md border transition-all duration-200 cursor-pointer ${
+                        className={`w-full text-left p-4 rounded-md border transition-all duration-200 cursor-pointer ${
                           isCurrent
-                            ? 'bg-[#0E1E33]/90 border-[#4DD5E5]/55'
+                            ? 'bg-[#0E1E33]/90 border-[#4DD5E5]/60 ring-1 ring-[#4DD5E5]/30'
                             : 'bg-[#091220]/50 border-[#9BAEC1]/12 hover:border-[#9BAEC1]/30'
                         }`}
                         onClick={() => handleManualSelect(step.id)}
@@ -905,18 +949,23 @@ export function IntelligenceArchitectureExplorer({
                               {step.title}
                             </span>
                           </span>
-                          <span className="text-[10px] font-mono text-[#7C92A8]">
-                            {step.practiceFocus === 'consultancy'
-                              ? 'Consultancy'
-                              : step.practiceFocus === 'shared'
-                                ? 'Shared'
-                                : 'Engineering'}
+                          <span className="text-[10px] font-mono text-[#7C92A8] flex items-center gap-1.5">
+                            {isCurrent && (
+                              <span className="text-[#4DD5E5]">Active</span>
+                            )}
+                            <span>
+                              {step.practiceFocus === 'consultancy'
+                                ? 'Consultancy'
+                                : step.practiceFocus === 'shared'
+                                  ? 'Shared'
+                                  : 'Engineering'}
+                            </span>
                           </span>
                         </div>
                         <p className="text-xs text-[#9BAEC1] leading-relaxed mt-1 pl-7">
                           {step.shortDescription}
                         </p>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>

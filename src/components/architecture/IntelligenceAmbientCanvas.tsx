@@ -23,8 +23,7 @@ export default function IntelligenceAmbientCanvas({
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || paused) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -32,25 +31,38 @@ export default function IntelligenceAmbientCanvas({
     let rafId = 0;
     let width = 0;
     let height = 0;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let inView = true;
+    let pageVisible = !document.hidden;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motionQuery.matches;
+    let disposed = false;
+    let elapsed = 0;
+    let lastTimestamp = 0;
+
+    const getDpr = () => Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
+      if (width <= 0 || height <= 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+      const dpr = getDpr();
+      const nextW = Math.max(1, Math.floor(width * dpr));
+      const nextH = Math.max(1, Math.floor(height * dpr));
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW;
+        canvas.height = nextH;
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
     const rails = [0.16, 0.34, 0.5, 0.66, 0.84];
-    const start = performance.now();
 
-    const draw = (now: number) => {
-      const t = (now - start) * 0.001;
+    const renderFrame = (timeSec: number) => {
+      if (width <= 0 || height <= 0) return;
       const activeIdx = layerRef.current;
       ctx.clearRect(0, 0, width, height);
 
@@ -88,7 +100,7 @@ export default function IntelligenceAmbientCanvas({
 
         // Synchronized upward signal segment reflecting system progression
         const speed = 0.11 + (i % 2) * 0.035;
-        const p = (t * speed + i * 0.21) % 1;
+        const p = (timeSec * speed + i * 0.21) % 1;
         const segLen = height * 0.16;
         const yTop = height * 0.94 - p * (height * 0.88 + segLen);
         const yBot = yTop + segLen;
@@ -109,14 +121,101 @@ export default function IntelligenceAmbientCanvas({
           ctx.stroke();
         }
       });
-
-      rafId = requestAnimationFrame(draw);
     };
 
-    rafId = requestAnimationFrame(draw);
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTimestamp = 0;
+    };
+
+    const canAnimate = () => !disposed && !paused && inView && pageVisible && !reducedMotion && width > 0 && height > 0;
+
+    const tick = (now: number) => {
+      if (!canAnimate()) {
+        stopLoop();
+        return;
+      }
+      if (lastTimestamp > 0) {
+        elapsed += Math.min((now - lastTimestamp) * 0.001, 0.1);
+      }
+      lastTimestamp = now;
+      renderFrame(elapsed);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const syncPlayback = () => {
+      if (reducedMotion) {
+        stopLoop();
+        if (width > 0 && height > 0) ctx.clearRect(0, 0, width, height);
+        return;
+      }
+      if (canAnimate()) {
+        if (!rafId) {
+          lastTimestamp = 0;
+          rafId = requestAnimationFrame(tick);
+        }
+      } else {
+        stopLoop();
+      }
+    };
+
+    resize();
+    syncPlayback();
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            resize();
+            if (canAnimate()) {
+              renderFrame(elapsed);
+            }
+            syncPlayback();
+          })
+        : null;
+    if (resizeObserver) {
+      resizeObserver.observe(canvas);
+    } else {
+      window.addEventListener('resize', resize, { passive: true });
+    }
+
+    const intersectionObserver =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              inView = entries.some((entry) => entry.isIntersecting);
+              syncPlayback();
+            },
+            { threshold: 0 },
+          )
+        : null;
+    if (intersectionObserver) {
+      intersectionObserver.observe(canvas);
+    }
+
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      syncPlayback();
+    };
+
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches;
+      syncPlayback();
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    motionQuery.addEventListener('change', onMotionChange);
+
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      disposed = true;
+      stopLoop();
+      resizeObserver?.disconnect();
+      if (!resizeObserver) window.removeEventListener('resize', resize);
+      intersectionObserver?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      motionQuery.removeEventListener('change', onMotionChange);
     };
   }, [paused]);
 

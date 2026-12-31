@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 /**
  * Compact architectural diagram comparing why Isolated PoCs stall vs how Production Systems operate.
  */
 export function PocToProductionVisual() {
+  const uid = useId();
+  const beamId = `${uid}-gap-beam`;
   return (
     <div className="rounded-md border border-[#9BAEC1]/18 bg-[#08101C]/85 p-5 sm:p-6 space-y-4">
       <div className="flex items-center justify-between text-[11px] font-mono">
@@ -18,7 +20,7 @@ export function PocToProductionVisual() {
         aria-label="Diagram contrasting a fragile isolated proof-of-concept demo against a resilient integrated production AI system"
       >
         <defs>
-          <linearGradient id="gap-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id={beamId} x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#9BAEC1" stopOpacity="0.3" />
             <stop offset="50%" stopColor="#4DD5E5" stopOpacity="0.95" />
             <stop offset="100%" stopColor="#4DD5E5" stopOpacity="0.6" />
@@ -41,7 +43,7 @@ export function PocToProductionVisual() {
 
         {/* Bridging Arrow with animated signal */}
         <line x1="126" y1="58" x2="218" y2="58" stroke="#9BAEC1" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="3 4" />
-        <line x1="126" y1="58" x2="218" y2="58" stroke="url(#gap-beam)" strokeWidth="2.4" className="signal-line-fast" />
+        <line x1="126" y1="58" x2="218" y2="58" stroke={`url(#${beamId})`} strokeWidth="2.4" className="signal-line-fast" />
         <polygon points="218,54 226,58 218,62" fill="#4DD5E5" />
         <text x="174" y="45" fill="#4DD5E5" fontSize="7.8" fontFamily="JetBrains Mono, monospace" textAnchor="middle">
           ENGINEERING GAP

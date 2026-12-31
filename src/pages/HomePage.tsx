@@ -135,8 +135,10 @@ export function HomePage() {
         {/* Atmospheric Glass Data Hall Backdrop (preserved depth & clarity on right) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
-            src="/assets/aistudio/3_0c81c193.jpg"
+            src="/assets/images/hero-data-hall.webp"
             alt=""
+            width={1600}
+            height={900}
             referrerPolicy="no-referrer"
             fetchPriority="high"
             decoding="async"
@@ -208,8 +210,10 @@ export function HomePage() {
       <section className="relative overflow-x-clip py-24 lg:py-32 bg-[#0A1322]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
-            src="/assets/aistudio/5_f4140c3b.jpg"
+            src="/assets/images/challenge-architecture.webp"
             alt=""
+            width={1600}
+            height={1070}
             referrerPolicy="no-referrer"
             loading="lazy"
             decoding="async"
@@ -291,8 +295,10 @@ export function HomePage() {
                 {/* Full-height subtle background architecture + crisp drafting grid */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
                   <img
-                    src="/assets/aistudio/10_dab313ab.jpg"
+                    src="/assets/images/practice-consultancy.webp"
                     alt=""
+                    width={1600}
+                    height={1062}
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
@@ -371,8 +377,10 @@ export function HomePage() {
               <div className="group relative h-full rounded-xl overflow-hidden border border-[#4DD5E5]/38 bg-[#0A1826] flex flex-col justify-between shadow-[0_30px_80px_-28px_rgba(0,0,0,0.85)]">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
                   <img
-                    src="/assets/aistudio/12_e9965be2.jpg"
+                    src="/assets/images/practice-engineering.webp"
                     alt=""
+                    width={1600}
+                    height={914}
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     decoding="async"
@@ -461,8 +469,10 @@ export function HomePage() {
             <figure className="lg:col-span-5">
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-[#4DD5E5]/28 bg-[#060C16] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
                 <img
-                  src="/assets/aistudio/4_96cd040d.jpg"
+                  src="/assets/images/capabilities-convergence.webp"
                   alt="Schematic showing multi-source inputs converging through layered processing planes into a governed output node"
+                  width={1200}
+                  height={630}
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
@@ -503,8 +513,10 @@ export function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-7 group relative aspect-[16/9] rounded-xl overflow-hidden border border-[#4DD5E5]/28 bg-[#0A1424] shadow-[0_26px_70px_-24px_rgba(0,0,0,0.85)]">
                 <img
-                  src="/assets/aistudio/7_d07109a8.jpg"
+                  src="/assets/images/pattern-knowledge-discovery.webp"
                   alt="Scattered data points converging into structured blue retrieval pathways"
+                  width={1600}
+                  height={1067}
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
@@ -560,8 +572,10 @@ export function HomePage() {
 
               <div className="lg:col-span-7 lg:order-2 order-1 group relative aspect-[16/9] rounded-xl overflow-hidden border border-[#568DFF]/30 bg-[#0A1424] shadow-[0_26px_70px_-24px_rgba(0,0,0,0.85)]">
                 <img
-                  src="/assets/aistudio/9_73e26399.jpg"
+                  src="/assets/images/pattern-document-intelligence.webp"
                   alt="Documents, folders, and structured schemas flowing into a connected knowledge graph"
+                  width={1424}
+                  height={752}
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"
@@ -596,8 +610,10 @@ export function HomePage() {
       <section className="relative overflow-hidden py-24 lg:py-32 bg-[#0A1322]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
-            src="/assets/aistudio/8_9f6a1374.jpg"
+            src="/assets/images/industries-glass-atrium.webp"
             alt=""
+            width={1600}
+            height={914}
             referrerPolicy="no-referrer"
             loading="lazy"
             decoding="async"
@@ -630,8 +646,10 @@ export function HomePage() {
       <section className="relative overflow-hidden py-24 lg:py-32 bg-[#060B14]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
-            src="/assets/aistudio/11_159ea59b.jpg"
+            src="/assets/images/approach-corridor.webp"
             alt=""
+            width={1289}
+            height={860}
             referrerPolicy="no-referrer"
             loading="lazy"
             decoding="async"
@@ -663,8 +681,10 @@ export function HomePage() {
       <section className="relative overflow-x-clip py-24 lg:py-32 bg-[#0A1322]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
-            src="/assets/aistudio/1_84a0699e.jpg"
+            src="/assets/images/standards-pavilion.webp"
             alt=""
+            width={1505}
+            height={860}
             referrerPolicy="no-referrer"
             loading="lazy"
             decoding="async"
@@ -721,8 +741,10 @@ export function HomePage() {
       <section className="relative overflow-hidden bg-[#060B14] py-28 lg:py-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <img
-            src="/assets/aistudio/6_5b22c27c.jpg"
+            src="/assets/images/closing-horizon.webp"
             alt=""
+            width={1600}
+            height={727}
             referrerPolicy="no-referrer"
             loading="lazy"
             decoding="async"

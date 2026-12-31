@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from '../router.tsx';
 import { AI_ENGINEERING } from '../content/practices.ts';
@@ -43,14 +43,35 @@ const DIAGRAM_TABS: {
 
 export function EngineeringPage() {
   const p = AI_ENGINEERING;
+  const uid = useId();
   const [activeTab, setActiveTab] = useState<DiagramTab>('rag');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const currentTab = DIAGRAM_TABS.find((t) => t.id === activeTab) || DIAGRAM_TABS[0];
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = DIAGRAM_TABS.length;
+    let nextIndex = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      nextIndex = (index + 1) % count;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      nextIndex = (index - 1 + count) % count;
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+    } else if (e.key === 'End') {
+      nextIndex = count - 1;
+    }
+    if (nextIndex !== -1) {
+      e.preventDefault();
+      setActiveTab(DIAGRAM_TABS[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
   return (
     <div className="bg-[#080E18] text-[#F1F4F7]">
       {/* Header */}
       <section className="relative overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-20 border-b border-[#9BAEC1]/12 arch-grid-bg">
-        <PageHeroBackdrop src="/assets/aistudio/12_e9965be2.jpg" objectPosition="object-center" opacityClass="opacity-45" />
+        <PageHeroBackdrop src="/assets/images/practice-engineering.webp" objectPosition="object-center" opacityClass="opacity-45" />
         <div className="relative max-w-7xl mx-auto px-6">
           <Breadcrumbs
             items={[
@@ -102,23 +123,28 @@ export function EngineeringPage() {
             <div
               role="tablist"
               aria-label="Engineering architecture diagrams"
-              className="inline-flex items-center gap-1 p-1 bg-[#101B2A] border border-[#9BAEC1]/18 rounded-sm self-start"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#101B2A] border border-[#9BAEC1]/18 rounded-sm self-start"
             >
-              {DIAGRAM_TABS.map((tab) => {
+              {DIAGRAM_TABS.map((tab, index) => {
                 const selected = activeTab === tab.id;
                 return (
                   <button
                     key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
                     type="button"
                     role="tab"
-                    id={`tab-${tab.id}`}
+                    id={`${uid}-tab-${tab.id}`}
                     aria-selected={selected}
-                    aria-controls={`panel-${tab.id}`}
+                    aria-controls={`${uid}-panel-${tab.id}`}
+                    tabIndex={selected ? 0 : -1}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-3.5 py-2 text-xs font-medium rounded-sm transition-colors whitespace-nowrap cursor-pointer ${
+                    onKeyDown={(e) => handleTabKeyDown(e, index)}
+                    className={`px-3.5 py-2 text-xs font-medium rounded-sm border transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4DD5E5] focus-visible:ring-offset-1 focus-visible:ring-offset-[#101B2A] ${
                       selected
-                        ? 'bg-[#182940] text-[#F1F4F7]'
-                        : 'text-[#9BAEC1] hover:text-[#F1F4F7]'
+                        ? 'bg-[#182940] border-[#4DD5E5]/60 text-[#F1F4F7] ring-1 ring-[#4DD5E5]/25'
+                        : 'border-transparent text-[#9BAEC1] hover:text-[#F1F4F7] hover:border-[#9BAEC1]/20'
                     }`}
                   >
                     {tab.label}
@@ -130,8 +156,8 @@ export function EngineeringPage() {
 
           <div
             role="tabpanel"
-            id={`panel-${currentTab.id}`}
-            aria-labelledby={`tab-${currentTab.id}`}
+            id={`${uid}-panel-${currentTab.id}`}
+            aria-labelledby={`${uid}-tab-${currentTab.id}`}
             className="bg-[#101B2A] border border-[#9BAEC1]/16 rounded-md p-5 sm:p-8 space-y-5"
           >
             {activeTab === 'rag' && <RagPipelineDiagram />}
@@ -165,8 +191,10 @@ export function EngineeringPage() {
             <figure className="lg:col-span-5">
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-md border border-[#9BAEC1]/18 bg-[#0B1422]">
                 <img
-                  src="/assets/aistudio/2_010ede90.jpg"
+                  src="/assets/images/engineering-telemetry-flow.webp"
                   alt="Conceptual flow from operational analytics and charts through a structured grid pipeline into a connected model network"
+                  width={1541}
+                  height={860}
                   referrerPolicy="no-referrer"
                   loading="lazy"
                   decoding="async"

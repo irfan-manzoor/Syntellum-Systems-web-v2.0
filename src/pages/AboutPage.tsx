@@ -7,7 +7,7 @@ export function AboutPage() {
   return (
     <div className="bg-[#080E18] text-[#F1F4F7]">
       <section className="relative overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-20 border-b border-[#9BAEC1]/12 arch-grid-bg">
-        <PageHeroBackdrop src="/assets/aistudio/1_84a0699e.jpg" objectPosition="object-center" opacityClass="opacity-45" />
+        <PageHeroBackdrop src="/assets/images/standards-pavilion.webp" objectPosition="object-center" opacityClass="opacity-45" />
         <div className="relative max-w-7xl mx-auto px-6">
           <Breadcrumbs
             items={[
